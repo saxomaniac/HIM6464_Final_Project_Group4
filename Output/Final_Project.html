@@ -1,0 +1,5137 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="SAS 9.4" name="generator"/>
+<title>SAS Output</title>
+<style>
+/*<![CDATA[*/
+.body.c > table, .body.c > pre, .body.c div > table,
+.body.c div > pre, .body.c > table, .body.c > pre,
+.body.j > table, .body.j > pre, .body.j div > table,
+.body.j div > pre, .body.j > table, .body.j > pre,
+.body.c p.note, .body.c p.warning, .body.c p.error, .body.c p.fatal,
+.body.j p.note, .body.j p.warning, .body.j p.error, .body.j p.fatal,
+.body.c > table.layoutcontainer, .body.j > table.layoutcontainer { margin-left: auto; margin-right: auto }
+.layoutregion.l table, .layoutregion.l pre, .layoutregion.l p.note,
+.layoutregion.l p.warning, .layoutregion.l p.error, .layoutregion.l p.fatal { margin-left: 0 }
+.layoutregion.c table, .layoutregion.c pre, .layoutregion.c p.note,
+.layoutregion.c p.warning, .layoutregion.c p.error, .layoutregion.c p.fatal { margin-left: auto; margin-right: auto }
+.layoutregion.r table, .layoutregion.r pre, .layoutregion.r p.note,
+.layoutregion.r table, .layoutregion.r pre, .layoutregion.r p.note,
+.layoutregion.r p.warning, .layoutregion.r p.error, .layoutregion.r p.fatal { margin-right: 0 }
+article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block }
+html{ font-size: 100% }
+.body { margin: 1em; font-size: 13px; line-height: 1.231 }
+sup { position: relative; vertical-align: baseline; bottom: 0.25em; font-size: 0.8em }
+sub { position: relative; vertical-align: baseline; top: 0.25em; font-size: 0.8em }
+ul, ol { margin: 1em 0; padding: 0 0 0 40px }
+dd { margin: 0 0 0 40px }
+nav ul, nav ol { list-style: none; list-style-image: none; margin: 0; padding: 0 }
+img { border: 0; vertical-align: middle }
+svg:not(:root) { overflow: hidden }
+figure { margin: 0 }
+table { border-collapse: collapse; border-spacing: 0 }
+.layoutcontainer { border-collapse: separate; border-spacing: 0 }
+p { margin-top: 0; text-align: left }
+h1.heading1 { text-align: left }
+h2.heading2 { text-align: left }
+h3.heading3 { text-align: left }
+h4.heading4 { text-align: left }
+h5.heading5 { text-align: left }
+h6.heading6 { text-align: left }
+span { text-align: left }
+table { margin-bottom: 1em }
+td, th { text-align: left; padding: 3px 6px; vertical-align: top }
+td[class$="fixed"], th[class$="fixed"] { white-space: pre }
+section, article { padding-top: 1px; padding-bottom: 8px }
+hr.pagebreak { height: 0px; border: 0; border-bottom: 1px solid #c0c0c0; margin: 1em 0 }
+.stacked-value { text-align: left; display: block }
+.stacked-cell > .stacked-value, td.data > td.data, th.data > td.data, th.data > th.data, td.data > th.data, th.header > th.header { border: 0 }
+.stacked-cell > div.data { border-width: 0 }
+.systitleandfootercontainer { white-space: nowrap; margin-bottom: 1em }
+.systitleandfootercontainer > p { margin: 0 }
+.systitleandfootercontainer > p > span { display: inline-block; width: 100%; white-space: normal }
+.batch { display: table }
+.toc { display: none }
+.proc_note_group, .proc_title_group { margin-bottom: 1em }
+p.proctitle { margin: 0 }
+p.note, p.warning, p.error, p.fatal { display: table }
+.notebanner, .warnbanner, .errorbanner, .fatalbanner,
+.notecontent, .warncontent, .errorcontent, .fatalcontent { display: table-cell; padding: 0.5em }
+.notebanner, .warnbanner, .errorbanner, .fatalbanner { padding-right: 0 }
+.body > div > ol li { text-align: left }
+.beforecaption > h4 { margin-top: 0; margin-bottom: 0 }
+.c { text-align: center }
+.r { text-align: right }
+.l { text-align: left }
+.j { text-align: justify }
+.d { text-align: right }
+.b { vertical-align: bottom }
+.m { vertical-align: middle }
+.t { vertical-align: top }
+.accessiblecaption {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+a:active { color: #800080 }
+.aftercaption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    padding-top: 4pt;
+}
+.batch > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.batch > tbody, .batch > thead, .batch > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.batch { border: hidden; }
+.batch {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: 'SAS Monospace', 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    padding: 7px;
+    }
+.beforecaption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.body {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.bodydate {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    text-align: right;
+    vertical-align: top;
+    width: 100%;
+}
+.bycontentfolder {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.byline {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.bylinecontainer > col, .bylinecontainer > colgroup > col, .bylinecontainer > colgroup, .bylinecontainer > tr, .bylinecontainer > * > tr, .bylinecontainer > thead, .bylinecontainer > tbody, .bylinecontainer > tfoot { border: none; }
+.bylinecontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.caption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.cell, .container {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.contentfolder, .contentitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.contentproclabel, .contentprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.contents {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.contentsdate {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.contenttitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.continued {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    width: 100%;
+}
+.data, .dataemphasis {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.dataemphasisfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.dataempty {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.datafixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.datastrong {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.datastrongfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.date {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.document {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.errorbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.errorcontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.errorcontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.extendedpage {
+    background-color: #fafbfe;
+    border-style: solid;
+    border-width: 1pt;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+    text-align: center;
+}
+.fatalbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.fatalcontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.fatalcontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.folderaction {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.footer {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.footeremphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.footeremphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.footerempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.footerfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.footerstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.footerstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.frame {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.graph > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.graph > tbody, .graph > thead, .graph > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.graph { border: hidden; }
+.graph {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    }
+.header {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.headeremphasis {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.headeremphasisfixed {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.headerempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.headerfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.headersandfooters {
+    background-color: #edf2f9;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.headerstrong {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.headerstrongfixed {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.heading1, .heading2, .heading3, .heading4, .heading5, .heading6 { font-family: Arial, Helvetica, sans-serif }
+.index {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.indexaction, .indexitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.indexprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.indextitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.layoutcontainer, .layoutregion {
+    border-width: 0;
+    border-spacing: 30px;
+}
+.linecontent {
+    background-color: #fafbfe;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+a:link { color: #0000ff }
+.list {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.list10 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.list2 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.list3, .list4, .list5, .list6, .list7, .list8, .list9 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.listitem {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.listitem10 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.listitem2 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.listitem3, .listitem4, .listitem5, .listitem6, .listitem7, .listitem8, .listitem9 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.note {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.notebanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.notecontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.notecontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.output > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.output > tbody, .output > thead, .output > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.output { border: hidden; }
+.output {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    }
+.pageno {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    text-align: right;
+    vertical-align: top;
+}
+.pages {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.pagesdate {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.pagesitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.pagesproclabel, .pagesprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.pagestitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.paragraph {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.parskip > col, .parskip > colgroup > col, .parskip > colgroup, .parskip > tr, .parskip > * > tr, .parskip > thead, .parskip > tbody, .parskip > tfoot { border: none; }
+.parskip {
+    border: none;
+    border-spacing: 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    }
+.prepage {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    text-align: left;
+}
+.proctitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.proctitlefixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowfooter {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowfooteremphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.rowfooteremphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.rowfooterempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowfooterfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.rowfooterstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowfooterstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowheader {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowheaderemphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.rowheaderemphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.rowheaderempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowheaderfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.rowheaderstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.rowheaderstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.systemfooter, .systemfooter10, .systemfooter2, .systemfooter3, .systemfooter4, .systemfooter5, .systemfooter6, .systemfooter7, .systemfooter8, .systemfooter9 {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.systemtitle, .systemtitle10, .systemtitle2, .systemtitle3, .systemtitle4, .systemtitle5, .systemtitle6, .systemtitle7, .systemtitle8, .systemtitle9 {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: small;
+    font-style: normal;
+    font-weight: bold;
+}
+.systitleandfootercontainer > col, .systitleandfootercontainer > colgroup > col, .systitleandfootercontainer > colgroup, .systitleandfootercontainer > tr, .systitleandfootercontainer > * > tr, .systitleandfootercontainer > thead, .systitleandfootercontainer > tbody, .systitleandfootercontainer > tfoot { border: none; }
+.systitleandfootercontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.table > col, .table > colgroup > col {
+    border-left: 1px solid #c1c1c1;
+    border-right: 0 solid #c1c1c1;
+}
+.table > tr, .table > * > tr {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 0 solid #c1c1c1;
+}
+.table { border: hidden; }
+.table {
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 1px 0 0 1px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    }
+.titleandnotecontainer > col, .titleandnotecontainer > colgroup > col, .titleandnotecontainer > colgroup, .titleandnotecontainer > tr, .titleandnotecontainer > * > tr, .titleandnotecontainer > thead, .titleandnotecontainer > tbody, .titleandnotecontainer > tfoot { border: none; }
+.titleandnotecontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.titlesandfooters {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.usertext {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+a:visited { color: #800080 }
+.warnbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.warncontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.warncontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+/*]]>*/
+</style>
+</head>
+<body class="c body">
+<p class="usertext"><span class="c" style="font-size: 14pt; font-weight: bold">Research Question</span></p>
+<p class="usertext">Among patients aged 40-74 receiving primary care in our health system, is rural residence associated with lower odds of being up to date on breast cancer screening compared with urban residence, after adjusting for age, insurance type, annual wellness visit completion, and no-show history?</p>
+<p class="usertext"><span class="c" style="font-weight: bold">Hypothesis</span></p>
+<p class="usertext">Rural residence will be associated with lower odds of being up to date on breast cancer screening compared with urban residence, independent of age, insurance type, annual wellness visit completion, and no-show history.</p>
+<p class="usertext"><span class="c" style="font-size: 14pt; font-weight: bold">Methods</span></p>
+<p class="usertext"><span class="c" style="font-weight: bold">Data Preparation</span></p>
+<p class="usertext">The analytic dataset included 500 primary care patients aged 40-74 years, consistent with the current USPSTF breast cancer screening age range; therefore, no exclusions were required. A working copy of the dataset was created so the original data remained unchanged. Age was grouped into three categories (40-49, 50-64, 65-74) for descriptive purposes and retained as a continuous variable in regression models. No-show history was treated as a categorical variable (none, 1, or 2 missed appointments). A numeric indicator of screening status (1 = up to date, 0 = not up to date) was created for graphing. Formats and descriptive labels were applied to all analysis variables.</p>
+<p class="usertext"><span class="c" style="font-weight: bold">Data Quality</span></p>
+<p class="usertext">All variables were checked for missing values and out-of-range values. No missing values were identified, and all values fell within the ranges specified in the data dictionary.</p>
+<div id="IDX" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Summary statistics">
+<caption aria-label="Summary statistics"></caption>
+<colgroup><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="5" scope="colgroup">Analysis Variable : Age Age (years)</th>
+</tr>
+<tr>
+<th class="r b header" scope="col">N</th>
+<th class="r b header" scope="col">N Miss</th>
+<th class="r b header" scope="col">Minimum</th>
+<th class="r b header" scope="col">Maximum</th>
+<th class="r b header" scope="col">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">500</td>
+<td class="r data">0</td>
+<td class="r data">40.0</td>
+<td class="r data">74.0</td>
+<td class="r data">57.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX1" class="systitleandfootercontainer" style="border-spacing: 1px">
+<p><span class="c systemtitle">Data Quality Check: Categorical Variables</span> </p>
+</div>
+<div class="proc_title_group">
+<p class="c proctitle">The FREQ Procedure</p>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">Race/Ethnicity</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Race_Ethnicity</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Asian</th>
+<td class="r data">37</td>
+<td class="r data">7.40</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Black</th>
+<td class="r data">92</td>
+<td class="r data">18.40</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Hispanic</th>
+<td class="r data">88</td>
+<td class="r data">17.60</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Other</th>
+<td class="r data">16</td>
+<td class="r data">3.20</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">White</th>
+<td class="r data">267</td>
+<td class="r data">53.40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX2" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">Insurance Type</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Insurance</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Commercial</th>
+<td class="r data">246</td>
+<td class="r data">49.20</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Medicaid</th>
+<td class="r data">91</td>
+<td class="r data">18.20</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Medicare</th>
+<td class="r data">140</td>
+<td class="r data">28.00</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Uninsured</th>
+<td class="r data">23</td>
+<td class="r data">4.60</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX3" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">Residence</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Rural_Urban</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Rural</th>
+<td class="r data">170</td>
+<td class="r data">34.00</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Urban</th>
+<td class="r data">330</td>
+<td class="r data">66.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX4" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">Annual Wellness Visit</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Annual_Wellness_Visit</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">No</th>
+<td class="r data">156</td>
+<td class="r data">31.20</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Yes</th>
+<td class="r data">344</td>
+<td class="r data">68.80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX5" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">No-Show History (Prior Year)</th>
+</tr>
+<tr>
+<th class="r b header" scope="col">No_Show_History</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="r rowheader" scope="row">None</th>
+<td class="r data">322</td>
+<td class="r data">64.40</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">1 missed appointment</th>
+<td class="r data">101</td>
+<td class="r data">20.20</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">2 missed appointments</th>
+<td class="r data">77</td>
+<td class="r data">15.40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX6" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">Up to Date on Screening</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Up_To_Date_Screening</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">No</th>
+<td class="r data">118</td>
+<td class="r data">23.60</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Yes</th>
+<td class="r data">382</td>
+<td class="r data">76.40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p class="usertext"><span class="c" style="font-size: 14pt; font-weight: bold">Results</span></p>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX7" class="systitleandfootercontainer" style="border-spacing: 1px">
+<p><span class="c systemtitle">Table 1. Study Population Characteristics by Residence</span> </p>
+</div>
+<div class="proc_title_group">
+<p class="c proctitle">The FREQ Procedure</p>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;Age_Group&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">Age_Group(Age Group)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">40-49</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">55</div>
+<div class="r t">32.35</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">79</div>
+<div class="r t">23.94</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">134</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">50-64</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">63</div>
+<div class="r t">37.06</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">142</div>
+<div class="r t">43.03</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">205</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">65-74</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">52</div>
+<div class="r t">30.59</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">109</div>
+<div class="r t">33.03</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">161</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX8" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">2</td>
+<td class="r data">4.1472</td>
+<td class="r data">0.1257</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">2</td>
+<td class="r data">4.0806</td>
+<td class="r data">0.1300</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">2.2477</td>
+<td class="r data">0.1338</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0911</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0907</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0911</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX9" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;Race_Ethnicity&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">Race_Ethnicity(Race/Ethnicity)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">Asian</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">13</div>
+<div class="r t">7.65</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">24</div>
+<div class="r t">7.27</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">37</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Black</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">32</div>
+<div class="r t">18.82</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">60</div>
+<div class="r t">18.18</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">92</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Hispanic</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">33</div>
+<div class="r t">19.41</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">55</div>
+<div class="r t">16.67</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">88</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Other</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">4</div>
+<div class="r t">2.35</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">12</div>
+<div class="r t">3.64</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">16</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">White</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">88</div>
+<div class="r t">51.76</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">179</div>
+<div class="r t">54.24</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">267</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX10" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">4</td>
+<td class="r data">1.2333</td>
+<td class="r data">0.8726</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">4</td>
+<td class="r data">1.2569</td>
+<td class="r data">0.8686</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.3167</td>
+<td class="r data">0.5736</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0497</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0496</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0497</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX11" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;Insurance&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">Insurance(Insurance Type)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">Commercial</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">85</div>
+<div class="r t">50.00</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">161</div>
+<div class="r t">48.79</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">246</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Medicaid</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">30</div>
+<div class="r t">17.65</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">61</div>
+<div class="r t">18.48</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">91</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Medicare</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">49</div>
+<div class="r t">28.82</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">91</div>
+<div class="r t">27.58</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">140</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Uninsured</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">6</div>
+<div class="r t">3.53</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">17</div>
+<div class="r t">5.15</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">23</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX12" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">3</td>
+<td class="r data">0.7810</td>
+<td class="r data">0.8540</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">3</td>
+<td class="r data">0.8099</td>
+<td class="r data">0.8471</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.1224</td>
+<td class="r data">0.7264</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0395</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0395</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0395</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX13" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;Annual_Wellness_Visit&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">Annual_Wellness_Visit(Annual Wellness Visit)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">No</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">51</div>
+<div class="r t">30.00</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">105</div>
+<div class="r t">31.82</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">156</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Yes</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">119</div>
+<div class="r t">70.00</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">225</div>
+<div class="r t">68.18</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">344</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX14" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.1728</td>
+<td class="r data">0.6776</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.1734</td>
+<td class="r data">0.6771</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Continuity Adj. Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.0985</td>
+<td class="r data">0.7537</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.1724</td>
+<td class="r data">0.6779</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-0.0186</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0186</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-0.0186</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX15" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;No_Show_History&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">No_Show_History(No-Show History (Prior Year))</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">None</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">105</div>
+<div class="r t">61.76</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">217</div>
+<div class="r t">65.76</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">322</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">1 missed appointment</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">40</div>
+<div class="r t">23.53</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">61</div>
+<div class="r t">18.48</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">101</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">2 missed appointments</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">25</div>
+<div class="r t">14.71</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">52</div>
+<div class="r t">15.76</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">77</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX16" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">2</td>
+<td class="r data">1.7718</td>
+<td class="r data">0.4123</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">2</td>
+<td class="r data">1.7411</td>
+<td class="r data">0.4187</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.1736</td>
+<td class="r data">0.6769</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0595</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0594</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0595</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX17" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;PCP_Assigned&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">PCP_Assigned(PCP Assigned)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">No</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">17</div>
+<div class="r t">10.00</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">36</div>
+<div class="r t">10.91</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">53</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Yes</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">153</div>
+<div class="r t">90.00</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">294</div>
+<div class="r t">89.09</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">447</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX18" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.0979</td>
+<td class="r data">0.7544</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.0987</td>
+<td class="r data">0.7534</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Continuity Adj. Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.0254</td>
+<td class="r data">0.8733</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.0977</td>
+<td class="r data">0.7547</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-0.0140</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0140</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-0.0140</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX19" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;Reminder_Sent&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">Reminder_Sent(Screening Reminder Sent)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">No</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">38</div>
+<div class="r t">22.35</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">87</div>
+<div class="r t">26.36</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">125</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Yes</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">132</div>
+<div class="r t">77.65</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">243</div>
+<div class="r t">73.64</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">375</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX20" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.9626</td>
+<td class="r data">0.3265</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.9747</td>
+<td class="r data">0.3235</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Continuity Adj. Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.7605</td>
+<td class="r data">0.3832</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">0.9606</td>
+<td class="r data">0.3270</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-0.0439</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0438</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-0.0439</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX21" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;HIE_Connected&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">HIE_Connected(HIE Connected)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">No</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">74</div>
+<div class="r t">43.53</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">58</div>
+<div class="r t">17.58</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">132</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Yes</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">96</div>
+<div class="r t">56.47</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">272</div>
+<div class="r t">82.42</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">368</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX22" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">38.8963</td>
+<td class="r data">&lt;.0001</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">37.5509</td>
+<td class="r data">&lt;.0001</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Continuity Adj. Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">37.5720</td>
+<td class="r data">&lt;.0001</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">38.8185</td>
+<td class="r data">&lt;.0001</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.2789</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.2687</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.2789</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="IDX23" style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Col Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;Imaging_Record_Complete&#160;by&#160;Rural_Urban</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">Imaging_Record_Complete(Imaging Record Complete)</th>
+<th class="c b header" colspan="3" scope="colgroup">Rural_Urban(Residence)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">Rural</th>
+<th class="r header" scope="col">Urban</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">No</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">29</div>
+<div class="r t">17.06</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">26</div>
+<div class="r t">7.88</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">55</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Yes</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">141</div>
+<div class="r t">82.94</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">304</div>
+<div class="r t">92.12</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">445</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX24" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">9.6583</td>
+<td class="r data">0.0019</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">9.1700</td>
+<td class="r data">0.0025</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Continuity Adj. Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">8.7433</td>
+<td class="r data">0.0031</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">9.6389</td>
+<td class="r data">0.0019</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.1390</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.1377</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.1390</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX25" class="systitleandfootercontainer" style="border-spacing: 1px">
+<p><span class="c systemtitle">Table 1 (continued). Mean Age by Residence</span> </p>
+</div>
+<div class="proc_title_group">
+<p class="c proctitle">The TTEST Procedure</p>
+<p class="c proctitle">&#160;</p>
+<p class="c proctitle">Variable:  Age  (Age (years))</p>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Statistics">
+<caption aria-label="Statistics"></caption>
+<colgroup><col/><col/></colgroup><colgroup><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Rural_Urban</th>
+<th class="b header" scope="col">Method</th>
+<th class="r b header" scope="col">N</th>
+<th class="r b header" scope="col">Mean</th>
+<th class="r b header" scope="col">Std&#160;Dev</th>
+<th class="r b header" scope="col">Std&#160;Err</th>
+<th class="r b header" scope="col">Minimum</th>
+<th class="r b header" scope="col">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Rural</th>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="r data">170</td>
+<td class="r data">57.1118</td>
+<td class="r data">10.8412</td>
+<td class="r data">0.8315</td>
+<td class="r data">40.0000</td>
+<td class="r data">74.0000</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Urban</th>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="r data">330</td>
+<td class="r data">58.2242</td>
+<td class="r data">10.2042</td>
+<td class="r data">0.5617</td>
+<td class="r data">40.0000</td>
+<td class="r data">74.0000</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Diff (1-2)</th>
+<th class="rowheader" scope="row">Pooled</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-1.1125</td>
+<td class="r data">10.4247</td>
+<td class="r data">0.9842</td>
+<td class="r data">&#160;</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Diff (1-2)</th>
+<th class="rowheader" scope="row">Satterthwaite</th>
+<td class="r data">&#160;</td>
+<td class="r data" style="white-space: nowrap">-1.1125</td>
+<td class="r data">&#160;</td>
+<td class="r data">1.0034</td>
+<td class="r data">&#160;</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="IDX26" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="T-Tests">
+<caption aria-label="T-Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Method</th>
+<th class="b header" scope="col">Variances</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">t&#160;Value</th>
+<th class="r b header" scope="col">Pr&#160;&gt;&#160;|t|</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Pooled</th>
+<td class="data">Equal</td>
+<td class="r data">498</td>
+<td class="r data" style="white-space: nowrap">-1.13</td>
+<td class="r data">0.2589</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Satterthwaite</th>
+<td class="data">Unequal</td>
+<td class="r data">323.82</td>
+<td class="r data" style="white-space: nowrap">-1.11</td>
+<td class="r data">0.2684</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p class="usertext"><span class="c" style="font-weight: bold">Interpretation of Table 1</span></p>
+<p class="usertext">Of the 500 patients, 170 (34.0&#x0025;) lived in rural areas and 330 (66.0&#x0025;) lived in urban areas. Rural and urban patients were similar in age (mean 57.1 vs. 58.2 years, p = 0.26), race/ethnicity, insurance type, annual wellness visit completion, no-show history, PCP assignment, and receipt of screening reminders (all p &gt; 0.05). However, rural patients were substantially less likely to be connected to the health information exchange (56.5&#x0025; vs. 82.4&#x0025;, p &lt; 0.001) and more likely to have an incomplete breast imaging record (17.1&#x0025; vs. 7.9&#x0025;, p = 0.002). These differences suggest that screening documentation may be less complete for rural patients, which is addressed in the EHR Data Validity Assessment.</p>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX27" class="systitleandfootercontainer" style="border-spacing: 1px">
+<p><span class="c systemtitle">Table 2. Breast Cancer Screening Status by Residence</span> </p>
+</div>
+<div class="proc_title_group">
+<p class="c proctitle">The FREQ Procedure</p>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table role="presentation">
+<tr>
+<td class="c t"><table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<th class="t header" scope="col">
+<div class="stacked-cell">
+<div class="t">Frequency</div>
+<div class="t">Row Pct</div>
+</div>
+</th>
+</tr>
+</tbody>
+</table>
+</td>
+<td><table class="table" style="border-spacing: 0" aria-label="Cross-Tabular Freq Table">
+<caption aria-label="Cross-Tabular Freq Table"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c header" colspan="4" scope="colgroup">Table&#160;of&#160;Rural_Urban&#160;by&#160;Up_To_Date_Screening</th>
+</tr>
+<tr>
+<th class="c b header" rowspan="2" scope="col">Rural_Urban(Residence)</th>
+<th class="c b header" colspan="3" scope="colgroup">Up_To_Date_Screening(Up to Date on Screening)</th>
+</tr>
+<tr>
+<th class="r header" scope="col">No</th>
+<th class="r header" scope="col">Yes</th>
+<th class="r header" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t rowheader" scope="row">Rural</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">50</div>
+<div class="r t">29.41</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">120</div>
+<div class="r t">70.59</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">170</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Urban</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">68</div>
+<div class="r t">20.61</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">262</div>
+<div class="r t">79.39</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">330</div>
+<div class="r t">&#160;</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t rowheader" scope="row">Total</th>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">118</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">382</div>
+</div>
+</td>
+<td class="r t data">
+<div class="stacked-cell">
+<div class="r t">500</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="IDX28" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Chi-Square Tests">
+<caption aria-label="Chi-Square Tests"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Statistic</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Value</th>
+<th class="r b header" scope="col">Prob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">4.8252</td>
+<td class="r data">0.0280</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Likelihood Ratio Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">4.7184</td>
+<td class="r data">0.0298</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Continuity Adj. Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">4.3492</td>
+<td class="r data">0.0370</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Mantel-Haenszel Chi-Square</th>
+<td class="r data">1</td>
+<td class="r data">4.8156</td>
+<td class="r data">0.0282</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Phi Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0982</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Contingency Coefficient</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0978</td>
+<td class="r data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Cramer&apos;s V</th>
+<td class="r data">&#160;</td>
+<td class="r data">0.0982</td>
+<td class="r data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p class="usertext"><span class="c" style="font-weight: bold">Interpretation of Table 2</span></p>
+<p class="usertext">Overall, 76.4&#x0025; of patients were up to date on breast cancer screening. Rural patients were less likely to be up to date than urban patients (70.6&#x0025; vs. 79.4&#x0025;), an absolute difference of 8.8 percentage points. This difference was statistically significant (chi-square = 4.83, p = 0.028).</p>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX29" style="padding-bottom: 8px; padding-top: 1px">
+<div class="c">
+<script type="text/ecmascript">
+var SVG_IDX29_SVGRoot = null;
+var SVG_IDX29_TrueCoords = null;
+var SVG_IDX29_singleTip = null;
+var SVG_IDX29_singleBox = null;
+var SVG_IDX29_singleText = null;
+var SVG_IDX29_tiptspan = null;
+var SVG_IDX29_attrScale = 1;
+var SVG_IDX29_rightEdge = null;
+var SVG_IDX29_SVGHeight = null;
+var SVG_IDX29_SVGWidth = null;
+function SVG_IDX29_Init(anchor) {
+   SVG_IDX29_SVGRoot = document.getElementById(anchor);
+   SVG_IDX29_TrueCoords = SVG_IDX29_SVGRoot.createSVGPoint();
+   SVG_IDX29_singleTip = document.getElementById(anchor + '_singleTip1');
+   SVG_IDX29_singleBox = document.getElementById(anchor + '_singleBox1');
+   SVG_IDX29_singleText = document.getElementById(anchor + '_singleText1');
+   SVG_IDX29_tiptspan = document.getElementById(anchor + '_tiptspan1');
+   SVG_IDX29_tiptspan.firstChild.nodeValue = null;
+   SVG_IDX29_SVGRoot.addEventListener('mousemove', SVG_IDX29_ShowTooltip, false);
+   SVG_IDX29_SVGRoot.addEventListener('mouseout', SVG_IDX29_HideTooltip, false);
+   SVG_IDX29_SVGHeight = SVG_IDX29_SVGRoot.getAttributeNS(null, "height");
+   SVG_IDX29_SVGWidth = SVG_IDX29_SVGRoot.getAttributeNS(null, "width");
+   if (!isNaN(parseFloat(SVG_IDX29_SVGHeight)) && !isNaN(parseFloat(SVG_IDX29_SVGWidth)))
+      SVG_IDX29_GetHW();
+}
+function SVG_IDX29_GetHW()
+{
+    if (SVG_IDX29_SVGWidth != null && SVG_IDX29_SVGWidth != "") {
+       if (SVG_IDX29_SVGWidth.match(/%/)) {
+          var factor = parseFloat(SVG_IDX29_SVGWidth.replace(/%/,""))/100;
+          SVG_IDX29_SVGWidth = window.innerWidth * factor;
+       }
+       else if (SVG_IDX29_SVGWidth.match(/in/))
+          SVG_IDX29_SVGWidth = parseFloat(SVG_IDX29_SVGWidth.replace(/in/,""))*96;
+       else if (SVG_IDX29_SVGWidth.match(/cm/))
+          SVG_IDX29_SVGWidth = parseFloat(SVG_IDX29_SVGWidth.replace(/in/,""))*96/2.54;
+       else
+           SVG_IDX29_SVGWidth = parseFloat(SVG_IDX29_SVGWidth);
+    }
+    if (SVG_IDX29_SVGHeight != null && SVG_IDX29_SVGHeight != "") {
+       if (SVG_IDX29_SVGHeight.match(/%/)) {
+          var factor = parseFloat(SVG_IDX29_SVGHeight.replace(/%/,""))/100;
+          SVG_IDX29_SVGHeight = window.innerHeight * factor;
+       }
+       else if (SVG_IDX29_SVGHeight.match(/in/))
+          SVG_IDX29_SVGHeight = parseFloat(SVG_IDX29_SVGHeight.replace(/in/,""))*96;
+       else if (SVG_IDX29_SVGHeight.match(/cm/))
+          SVG_IDX29_SVGHeight = parseFloat(SVG_IDX29_SVGHeight.replace(/in/,""))*96/2.54;
+       else
+           SVG_IDX29_SVGHeight = parseFloat(SVG_IDX29_SVGHeight);
+    }
+}
+function SVG_IDX29_GetScaleFactors(evt)
+{
+   var zoomFactor = 1;
+   windowWidth  = (top.innerWidth==undefined)  ? window.innerWidth  : top.innerWidth;
+   windowHeight = (top.innerHeight==undefined) ? window.innerHeight : top.innerHeight;
+   SVG_IDX29_rightEdge = (SVG_IDX29_SVGWidth) ? SVG_IDX29_SVGWidth - window.pageXOffset : windowWidth;
+   if (parseFloat(SVG_IDX29_SVGWidth) > 0 || parseFloat(SVG_IDX29_SVGHeight) > 0)
+      var tipScale = 1.875;
+   else {
+      var tipXScale  = (screen.width/windowWidth) / SVG_IDX29_SVGRoot.currentScale;
+      var tipYScale  = (screen.height/windowHeight) / SVG_IDX29_SVGRoot.currentScale;
+      var tipScale   = (tipXScale + tipYScale)/2.0;
+   }
+   SVG_IDX29_attrScale = tipScale;
+   if (navigator.appName == 'Adobe SVG Viewer') {
+      if (screen.deviceXDPI != null && screen.logicalXDPI != null)
+         zoomFactor = screen.deviceXDPI/screen.logicalXDPI;
+      SVG_IDX29_attrScale = zoomFactor*tipScale;
+   }
+   else if (navigator.userAgent != null && navigator.userAgent != '') {
+      var ua = navigator.userAgent.toLowerCase();
+      if (ua.indexOf("msie") != -1 || ua.indexOf("trident") != -1) {
+         zoomFactor = screen.deviceXDPI/screen.logicalXDPI;
+         SVG_IDX29_attrScale = tipScale/zoomFactor;
+         SVG_IDX29_rightEdge /= zoomFactor;
+      }
+      else if (ua.indexOf("ipad") != -1) {
+         zoomFactor = SVG_IDX29_SVGRoot.clientWidth / window.innerWidth;
+         SVG_IDX29_attrScale = 1.5 / zoomFactor;
+         SVG_IDX29_rightEdge /= zoomFactor;
+      }
+      else if (ua.indexOf("opera") != -1)
+         SVG_IDX29_attrScale = tipScale;
+      else if (ua.indexOf("firefox") != -1)
+         SVG_IDX29_attrScale = tipScale;
+      else {
+         if (SVG_IDX29_SVGWidth > 0 || SVG_IDX29_SVGHeight > 0)
+            zoomFactor = 1;
+         else
+            zoomFactor = parseInt(document.defaultView.getComputedStyle(SVG_IDX29_SVGRoot, null).width,10)/
+                                  SVG_IDX29_SVGRoot.clientWidth;
+         SVG_IDX29_attrScale = tipScale/zoomFactor;
+         SVG_IDX29_rightEdge *= zoomFactor;
+      }
+   }
+}
+function SVG_IDX29_GetTrueCoords(evt)
+{
+   var trans = SVG_IDX29_SVGRoot.currentTranslate;
+   var scale = SVG_IDX29_SVGRoot.currentScale;
+   SVG_IDX29_GetScaleFactors();
+   var p1    = SVG_IDX29_SVGRoot.createSVGPoint();
+   var p2;
+      var m = SVG_IDX29_SVGRoot.getScreenCTM();
+      if (navigator.userAgent.toLowerCase().indexOf("ipad") != -1) {
+         p1.x = evt.clientX + window.pageXOffset;
+         p1.y = evt.clientY + window.pageYOffset;
+      }
+      else {
+      p1.x = evt.clientX;
+      p1.y = evt.clientY;
+      }
+      p2 = p1.matrixTransform(m.inverse());
+   SVG_IDX29_TrueCoords.x = Math.round(p2.x*100) / 100;
+   SVG_IDX29_TrueCoords.y = Math.round(p2.y*100) / 100;
+}
+function SVG_IDX29_HideTooltip( evt )
+{
+   SVG_IDX29_tiptspan.firstChild.nodeValue = null;
+   SVG_IDX29_singleTip.setAttributeNS(null, 'visibility', 'hidden');
+}
+function SVG_IDX29_ShowTooltip( evt )
+{
+   SVG_IDX29_GetTrueCoords( evt );
+   var targetElement = evt.target;
+   var tspanCount = targetElement.getElementsByTagName('desc').length;
+   if (tspanCount == 1) {
+      var targetTspan = targetElement.getElementsByTagName('desc').item(0);
+      if ( targetTspan) {
+         if (targetTspan.firstChild != null)
+            SVG_IDX29_tiptspan.firstChild.nodeValue = targetTspan.firstChild.nodeValue; }
+   }
+   if ( null != SVG_IDX29_tiptspan.firstChild.nodeValue &&  '' != SVG_IDX29_tiptspan.firstChild.nodeValue.trim() )
+   {
+      var outline = SVG_IDX29_singleText.getBBox();
+      SVG_IDX29_singleBox.setAttributeNS(null, 'transform', 'scale(' + SVG_IDX29_attrScale + ',' + SVG_IDX29_attrScale + ')' );
+      SVG_IDX29_singleText.setAttributeNS(null, 'transform', 'scale(' + SVG_IDX29_attrScale + ',' + SVG_IDX29_attrScale + ')' );
+      SVG_IDX29_singleTip.setAttributeNS(null, 'visibility', 'visible');
+      if (evt.clientX + ((outline.width + 8)/0.8) * SVG_IDX29_attrScale > SVG_IDX29_rightEdge) {
+         var xPos = SVG_IDX29_TrueCoords.x - parseInt((outline.width + 8)*SVG_IDX29_attrScale);
+         if (xPos < 0)
+            xPos = 0;
+      }
+      else
+         var xPos = SVG_IDX29_TrueCoords.x;
+      if (SVG_IDX29_TrueCoords.y < 16) {
+         var yPos = SVG_IDX29_TrueCoords.y + ((outline.height + 16)/0.8)*SVG_IDX29_attrScale;
+         if (yPos > windowHeight)
+            yPos = SVG_IDX29_TrueCoords.y - parseInt((outline.height + 8)*SVG_IDX29_attrScale);
+      }
+      else
+         var yPos = SVG_IDX29_TrueCoords.y - parseInt((outline.height + 8)*SVG_IDX29_attrScale);
+      if (Number(outline.width == 0))
+         SVG_IDX29_singleBox.setAttributeNS(null, 'width', outline.width);
+      else
+         SVG_IDX29_singleBox.setAttributeNS(null, 'width', outline.width + 8);
+      SVG_IDX29_singleBox.setAttributeNS(null, 'height', outline.height + 8);
+      SVG_IDX29_singleTip.setAttributeNS(null, 'transform', 'translate(' + xPos + ',' + yPos + ')');
+   }
+}
+</script>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" baseProfile="full" version="1.1" id="SVG_IDX29" onload='SVG_IDX29_Init("SVG_IDX29")' viewBox="-1 -1 641 481" height="480" width="640">
+<title>Figure 1. Percentage of Patients Up to Date on Breast Cancer Screening by Residence;</title>
+<desc id="desc_SVG_IDX29">The SGPlot Procedure</desc>
+<defs>
+<clipPath id="SVG_IDX29_clipPage1">
+<rect x="-1" y="-1" width="641" height="481"></rect>
+</clipPath>
+</defs>
+<g id="SVG_IDX29_Page1" clip-path="url(#SVG_IDX29_clipPage1)">
+<g transform=" scale(1, 1)">
+<rect x="0" y="0" width="639" height="479" style="fill: #FFFFFF; "></rect>
+<rect x="0" y="0" width="639" height="479" style="fill: #FFFFFF; "></rect>
+<rect x="0" y="0" width="639" height="479" style="stroke: #D1D1D1; stroke-width: 1; fill: none; "></rect>
+<g transform="matrix(1, 0, 0, 1, 11, 11)">
+<defs>
+<clipPath id="SVG_IDX29_ClipPath0">
+<rect x="-1" y="-1" width="619" height="459" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath0)">
+<g transform="matrix(1, 0, 0, 1, 0, 23)">
+<defs>
+<clipPath id="SVG_IDX29_ClipPath1">
+<rect x="-1" y="-1" width="619" height="436" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath1)">
+<rect x="71.38449" y="1.94553" width="545.11793" height="385.15904" style="fill: #FFFFFF; "></rect>
+<path d="M70.88529 386.10675L616.00323 386.10675" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 310.27233L616.00323 310.27233" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 234.4379L616.00323 234.4379" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 158.60348L616.00323 158.60348" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 82.76906L616.00323 82.76906" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 6.93464L616.00323 6.93464" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<defs>
+<clipPath id="SVG_IDX29_ClipPath2">
+<rect x="70" y="1" width="548" height="387" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath2)">
+<rect x="141.0218" y="118.45584" width="135.28109" height="267.6509" style="fill: #4A7EBB; "></rect>
+<rect x="141.0218" y="118.45584" width="135.28109" height="267.6509" style="stroke: #000000; stroke-width: 1; fill: none; "></rect>
+<rect x="411.584" y="85.06707" width="135.28109" height="301.03967" style="fill: #4A7EBB; "></rect>
+<rect x="411.584" y="85.06707" width="135.28109" height="301.03967" style="stroke: #000000; stroke-width: 1; fill: none; "></rect>
+<path d="M70.88529 386.10675L617.00161 386.10675" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 195.66235, 114.4602)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000037;&#x000030;&#x00002E;&#x000036;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 466.22455, 81.07143)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000037;&#x000039;&#x00002E;&#x000034;&#x000025;</text>
+</g>
+<path d="M70.88529 96.41925L617.00161 96.41925" style="stroke: #808080; stroke-width: 1; fill: none; stroke-dasharray: 9,7; "></path>
+<path d="M616 96L617.00161 96.41925" style="stroke: #808080; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 530.00646, 90.42579)">
+<text textLength="84" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x00004F;&#x000076;&#x000065;&#x000072;&#x000061;&#x00006C;&#x00006C;&#x000020;&#x000028;&#x000037;&#x000036;&#x00002E;&#x000034;&#x000025;&#x000029;</text>
+</g>
+</g>
+<defs>
+<clipPath id="SVG_IDX29_ClipPath3">
+<rect x="-1" y="-1" width="619" height="436" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath3)">
+<path d="M70.88529 387.10457L617.00161 387.10457" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M617.00161 387.10457L617.00161 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 1.94553L617.00161 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 387.10457L70.88529 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 387.10457L70.88529 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 386.10675L65.28213 386.10675" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 43.78016, 390.10675)">
+<text textLength="18" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 310.27233L65.28213 310.27233" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 314.27233)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000032;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 234.4379L65.28213 234.4379" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 238.4379)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000034;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 158.60348L65.28213 158.60348" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 162.60348)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000036;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 82.76906L65.28213 82.76906" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 86.76906)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000038;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 6.93464L65.28213 6.93464" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 29.78016, 10.93464)">
+<text textLength="32" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000031;&#x000030;&#x000030;&#x000025;</text>
+</g>
+<g transform="matrix(0, -1, 1, 0, 12.77226, 250.02505)">
+<text textLength="111" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 13px; white-space: pre; ">&#x000050;&#x000065;&#x000072;&#x000063;&#x000065;&#x00006E;&#x000074;&#x000020;&#x000055;&#x000070;&#x000020;&#x000074;&#x00006F;&#x000020;&#x000044;&#x000061;&#x000074;&#x000065;</text>
+</g>
+<path d="M70.88529 387.10457L617.00161 387.10457" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M208.66235 387.10457L208.66235 392.70457" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 193.66235, 407.20457)">
+<text textLength="30" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000052;&#x000075;&#x000072;&#x000061;&#x00006C;</text>
+</g>
+<path d="M479.22455 387.10457L479.22455 392.70457" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 462.22455, 407.20457)">
+<text textLength="34" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000055;&#x000072;&#x000062;&#x000061;&#x00006E;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 313.94264, 429.20457)">
+<text textLength="61" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font3', 'Arial', sans-serif; font-size: 13px; white-space: pre; ">&#x000052;&#x000065;&#x000073;&#x000069;&#x000064;&#x000065;&#x00006E;&#x000063;&#x000065;</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="SVG_IDX29_ClipPath4">
+<rect x="-1" y="-1" width="619" height="24" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath4)">
+<defs>
+<clipPath id="SVG_IDX29_ClipPath5">
+<rect x="-1" y="-1" width="619" height="19" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath5)">
+<text textLength="612" lengthAdjust="spacingAndGlyphs" x="3" y="13.5791" style="fill: #000000; font-family: 'SVG_IDX29_Arial Font7', 'Arial', sans-serif; font-size: 15px; font-weight: bold; white-space: pre; ">&#x000046;&#x000069;&#x000067;&#x000075;&#x000072;&#x000065;&#x000020;&#x000031;&#x00002E;&#x000020;&#x000050;&#x000065;&#x000072;&#x000063;&#x000065;&#x00006E;&#x000074;&#x000061;&#x000067;&#x000065;&#x000020;&#x00006F;&#x000066;&#x000020;&#x000050;&#x000061;&#x000074;&#x000069;&#x000065;&#x00006E;&#x000074;&#x000073;&#x000020;&#x000055;&#x000070;&#x000020;&#x000074;&#x00006F;&#x000020;&#x000044;&#x000061;&#x000074;&#x000065;&#x000020;&#x00006F;&#x00006E;&#x000020;&#x000042;&#x000072;&#x000065;&#x000061;&#x000073;&#x000074;&#x000020;&#x000043;&#x000061;&#x00006E;&#x000063;&#x000065;&#x000072;&#x000020;&#x000053;&#x000063;&#x000072;&#x000065;&#x000065;&#x00006E;&#x000069;&#x00006E;&#x000067;&#x000020;&#x000062;&#x000079;&#x000020;&#x000052;&#x000065;&#x000073;&#x000069;&#x000064;&#x000065;&#x00006E;&#x000063;&#x000065;</text>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 0, 22)">
+</g>
+<defs>
+<clipPath id="SVG_IDX29_ClipPath6">
+<rect x="70" y="1" width="548" height="387" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath6)">
+</g>
+<defs>
+<clipPath id="SVG_IDX29_ClipPath7">
+<rect x="-1" y="-1" width="619" height="459" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX29_ClipPath7)">
+</g>
+</g>
+</g>
+</g>
+<rect x="0" y="0" width="640" height="480" fill="#FFFFFF" fill-opacity="0" aria-hidden="true">
+<desc>The SGPlot Procedure</desc>
+</rect>
+</g>
+<g id="SVG_IDX29_singleTip1" visibility="hidden" pointer-events="none">
+   <rect id="SVG_IDX29_singleBox1" x="0" y="0" width="88" height="20" rx="2" ry="2" fill="white" stroke="black" stroke-width="0.8" opacity="0.8"></rect>
+   <text id="SVG_IDX29_singleText1" x="5" y="8" font-family="'Albany AMT', sans-serif" font-size="6"><tspan id="SVG_IDX29_tiptspan1" x="4" class="tiptext"><![CDATA[ ]]></tspan></text>
+</g>
+<defs>
+<style type="text/css"><![CDATA[
+    tspan.tiptext { white-space: pre }
+]]></style>
+</defs>
+<defs>
+<style type="text/css"><![CDATA[
+  @font-face {
+      font-family: "SVG_IDX29_Arial Font3";
+      src: url("#SVG_IDX29_Font3") format("svg")
+      }
+]]></style>
+<font id="SVG_IDX29_Font3" horiz-adv-x="6144" >
+   <font-face      font-family="SVG_IDX29_Arial Font3"
+    units-per-em="2048" ascent="1854" descent="-434" >
+      <font-face-src>
+         <font-face-name name="SVG_IDX29_Arial Font3"></font-face-name>
+      </font-face-src>
+   </font-face>
+<missing-glyph><path d="M0 0v4992h3456v-4992h-3456" fill="none"></path>
+</missing-glyph>
+<glyph unicode="&#40;" horiz-adv-x="680" 
+d="M469 -426Q326 -238 227 12 T128 534Q128 772 202 990 Q288 1242 469 1493 L597 
+1493Q476 1285 437 1196 Q376 1058 341 908 Q298 722 298 533 Q298 52 597 -426 Z" ></glyph>
+<glyph unicode="&#47;" horiz-adv-x="552" 
+d="M0 0L426 1493L602 1493L175 0L0 0Z" ></glyph>
+<glyph unicode="&#104;" horiz-adv-x="1147" 
+d="M128 0L128 1493L298 1493L298 991Q432 1152 635 1152 Q760 1152 852 1102 T984 
+966T1024 714L1024 0L853 0L853 709Q853 852 789 916 T607 981Q519 981 
+441 937 T331 819T298 612L298 0L128 0Z" ></glyph>
+<glyph unicode="&#65;" horiz-adv-x="1360" 
+d="M-8 0L590 1493L732 1493L1331 0L1152 0L978 469L344 469L170 0L-8 
+0ZM408 640L914 640L776 1012Q708 1198 661 1322 Q608 1180 556 1041 Z" ></glyph>
+<glyph unicode="&#103;" horiz-adv-x="1147" 
+d="M128 -85L298 -128Q310 -190 361 -218 Q429 -256 548 -256 Q676 -256 745 -210 T
+840 -82Q854 -32 853 128 Q732 0 553 0 Q330 0 207 167 T85 569Q85 730 
+140 867 T299 1077T544 1152Q731 1152 853 981 L853 1109L1024 1109L1024 164Q1024 
+-90 973 -196 T814 -365T546 -426Q356 -426 240 -341 T128 -85ZM256 583Q256 368 
+341 269 T554 170Q681 170 767 269 T853 577Q853 777 764 879 T551 981Q428 
+981 342 881 T256 583Z" ></glyph>
+<glyph unicode="&#55;" horiz-adv-x="1147" 
+d="M85 1322L85 1493L1066 1493L1066 1355Q917 1202 770 945 T543 418Q485 227 469 
+0 L298 0Q302 179 377 433 T595 924T896 1322Z" ></glyph>
+<glyph unicode="&#48;" horiz-adv-x="1147" 
+d="M85 746Q85 1005 140 1174 T303 1418T576 1493Q697 1493 799 1446 T950 1309T1032 
+1091T1066 746Q1066 488 1012 320 T849 75T576 0Q358 0 234 130 Q85 334 
+85 746ZM256 746Q256 378 348 274 T576 170Q711 170 803 275 T896 746Q896 
+1094 809 1208 T574 1322Q438 1322 346 1222 Q256 1093 256 746Z" ></glyph>
+<glyph unicode="&#46;" horiz-adv-x="552" 
+d="M170 0L170 170L341 170L341 0L170 0Z" ></glyph>
+<glyph unicode="&#54;" horiz-adv-x="1147" 
+d="M1024 1109L853 1109Q827 1207 778 1251 Q698 1322 581 1322 Q487 1322 394 1278 Q
+322 1222 269 1113 T213 786Q283 885 385 933 T598 981Q793 981 929 848 T1066 
+504Q1066 364 1003 245 T830 63T581 0Q343 0 193 165 T42 709Q42 1133 206 
+1326 Q348 1493 590 1493 Q770 1493 886 1391 T1024 1109ZM213 507Q213 418 260 337 T
+380 213T567 170Q723 170 809 258 T896 498Q896 643 811 727 T558 810Q414 
+810 314 727 T213 507Z" ></glyph>
+<glyph unicode="&#37;" horiz-adv-x="1827" 
+d="M128 1098Q128 1263 203 1378 T421 1493Q552 1493 639 1390 T725 1087Q725 892 638 
+787 T423 682Q296 682 212 786 T128 1098ZM426 1365Q353 1365 304 1304 T256 1080Q
+256 932 305 871 T426 810Q500 810 548 871 T597 1094Q597 1244 548 1304 T426 
+1365ZM427 0L1249 1493L1390 1493L568 0L427 0ZM1109 416Q1109 581 1184 696 T
+1403 810Q1534 810 1620 707 T1706 404Q1706 210 1619 105 T1404 0Q1278 0 1193 
+104 T1109 416ZM1408 682Q1334 682 1285 621 T1237 397Q1237 250 1286 189 T1406 128Q
+1482 128 1530 189 T1578 412Q1578 561 1529 622 T1408 682Z" ></glyph>
+<glyph unicode="&#57;" horiz-adv-x="1147" 
+d="M128 384L298 384Q321 272 384 221 T547 170Q632 170 706 205 T811 298T869 
+456T896 668Q896 680 896 704 Q840 618 743 565 T534 512Q346 512 215 645 T
+85 995Q85 1219 219 1356 T554 1493Q700 1493 820 1416 T1003 1197T1066 786Q1066 
+506 1005 339 T824 86T540 0Q368 0 259 100 T128 384ZM896 999Q896 1148 
+815 1235 T585 1322Q431 1322 343 1228 T256 984Q256 850 338 766 T580 682Q718 
+682 807 766 T896 999Z" ></glyph>
+<glyph unicode="&#52;" horiz-adv-x="1147" 
+d="M725 0L725 341L42 341L42 512L768 1493L896 1493L896 512L1066 512L1066 
+341L896 341L896 0L725 0ZM725 512L725 1163L244 512L725 512Z" ></glyph>
+<glyph unicode="&#79;" horiz-adv-x="1572" 
+d="M85 726Q85 1106 282 1321 T790 1536Q994 1536 1157 1435 T1407 1153T1493 744Q1493 
+512 1403 329 T1147 51T789 -42Q581 -42 417 61 T169 345T85 525ZM256 724Q
+256 446 407 287 T788 128Q1021 128 1172 289 T1322 745Q1322 932 1258 1072 T1070 
+1288T791 1365Q572 1365 414 1217 T256 724Z" ></glyph>
+<glyph unicode="&#118;" horiz-adv-x="1062" 
+d="M436 0L42 1109L222 1109L464 444Q502 337 533 221 Q557 309 600 432 L845 
+1109L1024 1109L633 0L436 0Z" ></glyph>
+<glyph unicode="&#101;" horiz-adv-x="1147" 
+d="M894 384L1061 341Q1017 179 898 89 T592 0Q359 0 222 149 T85 566Q85 
+844 223 998 T582 1152Q796 1152 931 997 T1066 563Q1066 546 1066 512 L256 512Q
+266 346 361 258 T596 170Q702 170 776 221 T894 384ZM256 682L896 682Q883 
+814 822 879 Q730 981 582 981 Q448 981 357 900 T256 682Z" ></glyph>
+<glyph unicode="&#114;" horiz-adv-x="680" 
+d="M128 0L128 1109L256 1109L256 982Q326 1086 385 1119 T516 1152Q619 1152 725 
+1082 L658 911Q586 981 515 981 Q452 981 401 942 T330 835Q298 730 298 606 L
+298 0L128 0Z" ></glyph>
+<glyph unicode="&#97;" horiz-adv-x="1147" 
+d="M853 128Q759 58 664 29 T459 0Q279 0 182 89 T85 316Q85 396 122 463 T
+218 571T352 632Q408 647 518 660 Q745 688 852 725 Q853 761 853 771 Q853 
+878 800 922 Q728 981 586 981 Q454 981 391 934 T298 768L128 810Q152 928 
+207 1001 T367 1113T610 1152Q747 1152 832 1118 T958 1032T1014 903Q1024 854 1024 
+734 L1024 495Q1024 245 1032 161 T1066 0L896 0Q862 54 853 128ZM853 554Q
+746 518 532 492 Q411 477 361 458 T283 404T256 326Q256 259 315 215 T489 
+170Q602 170 691 214 T820 330Q852 386 852 494 Z" ></glyph>
+<glyph unicode="&#108;" horiz-adv-x="425" 
+d="M128 0L128 1493L298 1493L298 0L128 0Z" ></glyph>
+<glyph unicode="&#32;" horiz-adv-x="552" 
+></glyph>
+<glyph unicode="&#41;" horiz-adv-x="680" 
+d="M213 -426L85 -426Q384 52 384 533 Q384 721 341 906 Q307 1056 246 1193 Q207 
+1283 85 1493 L213 1493Q394 1242 480 990 Q554 772 554 534 Q554 264 455 12 T
+213 -426Z" ></glyph>
+<glyph unicode="&#50;" horiz-adv-x="1147" 
+d="M1024 170L1024 0L42 0Q40 64 66 124 Q106 222 196 313 T435 517Q667 
+722 760 838 T853 1066Q853 1174 772 1248 T560 1322Q422 1322 340 1243 T256 1024L
+85 1066Q104 1274 229 1384 T564 1493Q776 1493 900 1373 T1024 1075Q1024 984 987 
+897 T865 714T594 452Q430 316 380 268 T299 170Z" ></glyph>
+<glyph unicode="&#56;" horiz-adv-x="1147" 
+d="M340 816Q232 857 180 933 T128 1115Q128 1275 249 1384 T573 1493Q776 1493 900 
+1381 T1024 1110Q1024 1008 972 932 T817 816Q939 772 1002 674 T1066 442Q1066 254 
+931 127 T576 0Q355 0 220 128 T85 446Q85 589 151 685 T340 816ZM298 1114Q
+298 1018 365 957 T578 896Q720 896 787 956 T853 1105Q853 1197 784 1260 T576 
+1322Q435 1322 367 1261 T298 1114ZM256 450Q256 378 284 311 T400 207T577 170Q
+737 170 816 248 T896 445Q896 566 814 646 T571 725Q414 725 335 647 T256 
+450Z" ></glyph>
+<glyph unicode="&#49;" horiz-adv-x="1147" 
+d="M768 0L597 0L597 1163Q528 1100 415 1037 T213 943L213 1120Q372 1192 490 
+1294 T658 1493L768 1493L768 0Z" ></glyph>
+<glyph unicode="&#80;" horiz-adv-x="1360" 
+d="M170 0L170 1493L718 1493Q863 1493 940 1478 Q1047 1460 1119 1408 T1236 1262T
+1280 1056Q1280 864 1159 730 T722 597L341 597L341 0L170 0ZM341 768L742 
+768Q942 768 1025 842 T1109 1050Q1109 1148 1060 1217 T930 1308Q878 1322 738 1322 L
+341 1322L341 768Z" ></glyph>
+<glyph unicode="&#99;" horiz-adv-x="1020" 
+d="M853 426L1024 384Q994 204 873 102 T575 0Q354 0 219 148 T85 572Q85 
+750 141 884 T313 1085T562 1152Q733 1152 842 1063 T981 810L810 768Q785 874 
+721 927 T566 981Q428 981 342 884 T256 576Q256 364 343 267 T570 170Q682 
+170 758 233 T853 426Z" ></glyph>
+<glyph unicode="&#110;" horiz-adv-x="1147" 
+d="M128 0L128 1109L298 1109L298 958Q420 1152 648 1152 Q748 1152 831 1115 T955 
+1019T1013 878Q1024 825 1024 692 L1024 0L853 0L853 681Q853 798 830 855 T
+748 947T609 981Q482 981 390 904 T298 612L298 0L128 0Z" ></glyph>
+<glyph unicode="&#116;" horiz-adv-x="552" 
+d="M512 175L554 16Q479 0 419 0 Q322 0 268 31 T192 112T170 326L170 938L
+42 938L42 1109L170 1109L170 1372L341 1480L341 1109L512 1109L512 938L341 
+938L341 318Q341 240 350 218 T379 183T437 170Q466 170 512 175Z" ></glyph>
+<glyph unicode="&#85;" horiz-adv-x="1487" 
+d="M1152 1493L1322 1493L1322 620Q1322 393 1272 259 T1092 41T750 -42Q544 -42 413 
+30 T226 241T170 620L170 1493L341 1493L341 615Q341 417 379 323 T508 179T
+732 128Q959 128 1055 228 T1152 615Z" ></glyph>
+<glyph unicode="&#112;" horiz-adv-x="1147" 
+d="M128 -426L128 1109L298 1109L298 960Q357 1056 431 1104 T610 1152Q748 1152 854 
+1079 T1012 874T1066 584Q1066 415 1005 279 T830 72T587 0Q494 0 420 44 T
+298 154L298 -426L128 -426ZM298 566Q298 364 385 267 T594 170Q718 170 807 
+271 T896 581Q896 782 809 881 T602 981Q482 981 390 875 T298 566Z" ></glyph>
+<glyph unicode="&#111;" horiz-adv-x="1147" 
+d="M85 576Q85 882 247 1029 Q382 1152 576 1152 Q792 1152 929 1003 T1066 591Q1066 
+378 1005 256 T829 67T576 0Q356 0 220 148 T85 576ZM256 576Q256 373 347 
+272 T576 170Q714 170 805 272 T896 582Q896 778 804 880 T576 981Q438 981 
+347 880 T256 576Z" ></glyph>
+<glyph unicode="&#68;" horiz-adv-x="1487" 
+d="M170 0L170 1493L686 1493Q860 1493 952 1472 Q1081 1442 1172 1364 Q1290 1265 
+1349 1110 T1408 754Q1408 584 1368 453 T1266 236T1130 100T951 25T710 0ZM341 
+170L684 170Q843 170 933 198 T1077 276Q1152 347 1195 467 T1237 758Q1237 994 
+1154 1121 T953 1292Q868 1322 678 1322 L341 1322L341 170Z" ></glyph>
+<glyph unicode="&#82;" horiz-adv-x="1487" 
+d="M170 0L170 1493L798 1493Q995 1493 1097 1453 T1261 1311T1322 1087Q1322 929 1221 
+820 T908 682Q972 639 1004 597 Q1075 506 1148 408 L1392 0L1198 0L1003 312Q
+918 447 863 519 T764 625T675 674Q642 682 567 682 L341 682L341 0L170 
+0ZM341 853L760 853Q893 853 978 880 T1107 965T1152 1092Q1152 1192 1069 1257 T
+806 1322L341 1322L341 853Z" ></glyph>
+<glyph unicode="&#117;" horiz-adv-x="1147" 
+d="M853 0L853 196Q724 0 504 0 Q406 0 322 36 T197 129T139 265Q128 320 
+128 437 L128 1109L298 1109L298 515Q298 373 310 324 Q329 252 390 211 T541 
+170Q630 170 709 212 T820 326T853 536L853 1109L1024 1109L1024 0L853 
+0Z" ></glyph>
+<glyph unicode="&#98;" horiz-adv-x="1147" 
+d="M298 0L128 0L128 1493L298 1493L298 987Q416 1152 600 1152 Q702 1152 792 
+1111 T942 995T1033 816T1066 592Q1066 309 928 154 T599 0Q407 0 298 181 ZM
+298 584Q298 394 352 309 Q442 170 593 170 Q716 170 806 272 T896 576Q896 
+784 810 882 T601 981Q478 981 388 879 T298 584Z" ></glyph>
+<glyph unicode="&#115;" horiz-adv-x="1020" 
+d="M85 341L256 384Q270 280 338 225 T527 170Q649 170 708 219 T768 332Q768 
+391 710 424 Q670 448 534 483 Q352 536 278 574 T166 680T128 830Q128 904 
+158 968 T242 1074Q282 1106 350 1129 T498 1152Q616 1152 705 1116 T837 1018T896 
+853L725 810Q714 891 661 936 T511 981Q396 981 347 942 T298 850Q298 817 
+318 790 Q339 763 382 745 Q407 735 529 701 Q706 648 780 613 T896 514T938 
+352Q938 258 888 174 T741 45T524 0Q324 0 219 86 T85 341Z" ></glyph>
+<glyph unicode="&#105;" horiz-adv-x="425" 
+d="M128 1322L128 1493L298 1493L298 1322L128 1322ZM128 0L128 1109L298 1109L298 
+0L128 0Z" ></glyph>
+<glyph unicode="&#100;" horiz-adv-x="1147" 
+d="M853 0L853 182Q750 0 550 0 Q421 0 313 72 T145 275T85 574Q85 740 
+140 874 T305 1080T550 1152Q649 1152 727 1105 T853 984L853 1493L1024 1493L1024 
+0L853 0ZM256 575Q256 372 345 271 T558 170Q681 170 767 267 T853 560Q
+853 778 765 879 T549 981Q424 981 340 883 T256 575Z" ></glyph>
+</font>
+<style type="text/css"><![CDATA[
+  @font-face {
+      font-family: "SVG_IDX29_Arial Font7";
+      font-weight: bold;
+      src: url("#SVG_IDX29_Font7") format("svg")
+      }
+]]></style>
+<font id="SVG_IDX29_Font7" horiz-adv-x="6144" >
+   <font-face      font-family="SVG_IDX29_Arial Font7"
+    font-weight="bold"    units-per-em="2048" ascent="1854" descent="-434" >
+      <font-face-src>
+         <font-face-name name="SVG_IDX29_Arial Font7"></font-face-name>
+      </font-face-src>
+   </font-face>
+<missing-glyph><path d="M0 0v4992h3456v-4992h-3456" fill="none"></path>
+</missing-glyph>
+<glyph unicode="&#40;" horiz-adv-x="680" 
+d="M597 -426L384 -426Q238 -196 161 52 T85 534Q85 823 178 1080 Q259 1304 384 
+1493 L597 1493Q475 1190 429 978 T384 528Q384 364 411 192 T486 -134Q518 -236 
+597 -426Z" ></glyph>
+<glyph unicode="&#47;" horiz-adv-x="552" 
+d="M-4 0L337 1493L554 1493L213 0L-4 0Z" ></glyph>
+<glyph unicode="&#104;" horiz-adv-x="1232" 
+d="M426 1493L426 993Q562 1152 750 1152 Q846 1152 924 1113 T1041 1016T1095 884T
+1109 660L1109 0L810 0L810 604Q810 784 795 833 T741 910T646 938Q579 
+938 527 902 T451 791T426 573L426 0L128 0L128 1493L426 1493Z" ></glyph>
+<glyph unicode="&#65;" horiz-adv-x="1402" 
+d="M1408 0L1094 0L987 341L423 341L316 0L0 0L510 1493L894 1493L1408 
+0ZM906 597L704 1237L503 597L906 597Z" ></glyph>
+<glyph unicode="&#103;" horiz-adv-x="1232" 
+d="M128 -85L426 -128Q434 -172 462 -189 Q501 -213 584 -213 Q690 -213 744 -184 Q
+780 -164 798 -122 Q810 -91 810 -8 L810 128Q714 0 522 0 Q308 0 183 192 Q
+85 344 85 569 Q85 852 213 1002 T532 1152Q729 1152 853 980 L853 1109L1109 
+1109L1109 128Q1109 -64 1079 -160 T993 -310T846 -395T614 -426Q349 -426 238 -339 T
+126 -117Q126 -104 128 -85ZM384 580Q384 390 443 301 T589 213Q682 213 746 
+304 T810 572Q810 758 749 848 T594 938Q502 938 443 850 T384 580Z" ></glyph>
+<glyph unicode="&#70;" horiz-adv-x="1232" 
+d="M170 0L170 1493L1152 1493L1152 1237L469 1237L469 896L1066 896L1066 640L469 
+640L469 0L170 0Z" ></glyph>
+<glyph unicode="&#105;" horiz-adv-x="552" 
+d="M128 1237L128 1493L426 1493L426 1237L128 1237ZM128 0L128 1109L426 1109L426 
+0L128 0Z" ></glyph>
+<glyph unicode="&#117;" horiz-adv-x="1232" 
+d="M853 0L853 159Q793 74 696 37 T491 0Q381 0 293 48 T167 183T128 422L
+128 1109L426 1109L426 608Q426 378 441 326 T495 243T594 213Q662 213 716 
+253 T790 354T810 649L810 1109L1109 1109L1109 0L853 0Z" ></glyph>
+<glyph unicode="&#114;" horiz-adv-x="807" 
+d="M426 0L128 0L128 1109L384 1109L384 958Q457 1065 516 1108 T650 1152Q755 
+1152 853 1089 L789 840Q708 853 640 853 Q572 853 526 820 T453 699T426 335Z" ></glyph>
+<glyph unicode="&#101;" horiz-adv-x="1147" 
+d="M768 341L1066 298Q1012 152 895 76 T602 0Q324 0 190 188 Q85 338 85 
+568 Q85 842 221 997 T567 1152Q801 1152 936 994 T1066 512L384 512Q386 370 
+447 292 T600 213Q662 213 704 243 T768 341ZM768 682Q765 808 711 873 T579 
+938Q496 938 442 870 Q388 800 388 682 Z" ></glyph>
+<glyph unicode="&#32;" horiz-adv-x="552" 
+></glyph>
+<glyph unicode="&#49;" horiz-adv-x="1147" 
+d="M853 0L554 0L554 1067Q392 922 170 853 L170 1109Q287 1146 424 1250 T611 
+1493L853 1493L853 0Z" ></glyph>
+<glyph unicode="&#46;" horiz-adv-x="552" 
+d="M128 0L128 298L426 298L426 0L128 0Z" ></glyph>
+<glyph unicode="&#80;" horiz-adv-x="1360" 
+d="M170 0L170 1493L640 1493Q906 1493 987 1470 Q1112 1436 1196 1323 T1280 1029Q
+1280 890 1232 796 T1110 648T959 576Q855 554 658 554 L469 554L469 0L170 
+0ZM469 1237L469 810L628 810Q800 810 857 834 T948 908T981 1025Q981 1107 
+935 1160 T818 1227Q766 1237 609 1237 Z" ></glyph>
+<glyph unicode="&#99;" horiz-adv-x="1147" 
+d="M1066 810L768 768Q755 852 710 895 T593 938Q498 938 441 859 T384 592Q384 
+384 439 299 T589 213Q660 213 704 261 T768 426L1066 384Q1024 194 904 97 T
+584 0Q356 0 220 152 T85 574Q85 848 223 1000 T596 1152Q789 1152 903 
+1067 T1066 810Z" ></glyph>
+<glyph unicode="&#110;" horiz-adv-x="1232" 
+d="M1109 0L810 0L810 584Q810 769 793 823 T738 908T646 938Q577 938 522 
+895 T447 781T426 518L426 0L128 0L128 1109L384 1109L384 953Q526 1152 
+743 1152 Q838 1152 917 1116 T1037 1025T1093 900T1109 700Z" ></glyph>
+<glyph unicode="&#116;" horiz-adv-x="680" 
+d="M640 1109L640 896L426 896L426 431Q426 290 432 267 T457 228T505 213Q544 
+213 618 240 L640 38Q539 0 411 0 Q333 0 270 26 T178 95T137 208Q128 
+260 128 414 L128 896L0 896L0 1109L128 1109L128 1322L426 1493L426 1109L
+640 1109Z" ></glyph>
+<glyph unicode="&#97;" horiz-adv-x="1147" 
+d="M384 810L128 853Q168 1005 267 1078 T560 1152Q737 1152 824 1104 T946 984T981 
+718L981 370Q981 222 999 151 T1066 0L768 0Q757 34 742 101 Q736 132 732 
+142 Q664 70 586 35 T420 0Q264 0 174 95 T85 336Q85 432 124 508 T233 
+624T435 694Q614 734 682 768 L682 794Q682 872 651 905 T530 938Q471 938 
+438 910 T384 810ZM682 554Q640 536 548 511 T427 461Q384 421 384 360 Q384 
+300 418 257 T506 213Q566 213 621 264 Q661 302 674 358 Q682 395 682 498 Z" ></glyph>
+<glyph unicode="&#111;" horiz-adv-x="1232" 
+d="M85 591Q85 736 152 872 T342 1080T618 1152Q852 1152 1002 989 T1152 579Q1152 
+328 1000 164 T619 0Q477 0 348 68 T152 269T85 401ZM384 576Q384 400 451 
+306 T619 213Q718 213 786 306 T853 578Q853 752 786 845 T619 938Q519 938 
+451 845 T384 576Z" ></glyph>
+<glyph unicode="&#102;" horiz-adv-x="680" 
+d="M0 1109L128 1109L128 1180Q128 1300 158 1360 T270 1456T475 1493Q603 1493 725 
+1458 L704 1264Q627 1280 556 1280 Q487 1280 457 1257 T426 1169L426 1109L640 1109L
+640 896L426 896L426 0L128 0L128 896L0 896L0 1109Z" ></glyph>
+<glyph unicode="&#115;" horiz-adv-x="1147" 
+d="M42 341L341 384Q359 300 414 256 T567 213Q676 213 731 254 Q768 283 768 
+331 Q768 364 747 386 Q726 406 652 424 Q306 501 213 566 Q85 654 85 814 Q
+85 956 196 1054 T542 1152Q766 1152 874 1076 T1024 853L725 810Q710 872 669 
+905 T550 938Q454 938 412 906 Q384 884 384 848 Q384 817 411 795 Q449 766 
+670 714 T980 585Q1066 507 1066 368 Q1066 217 940 108 T568 0Q344 0 213 
+92 T42 341Z" ></glyph>
+<glyph unicode="&#85;" horiz-adv-x="1487" 
+d="M170 1493L469 1493L469 672Q469 476 480 419 Q498 326 566 269 T754 213Q876 
+213 937 266 T1011 397T1024 654L1024 1493L1322 1493L1322 700Q1322 428 1299 315 T
+1211 126T1041 3T764 -42Q556 -42 450 7 T281 137T199 304Q170 434 170 
+688 Z" ></glyph>
+<glyph unicode="&#112;" horiz-adv-x="1232" 
+d="M128 1109L384 1109L384 953Q434 1033 521 1092 T712 1152Q896 1152 1024 1001 T
+1152 582Q1152 306 1027 153 T724 0Q640 0 571 35 T426 155L426 -426L128 
+-426L128 1109ZM426 595Q426 400 490 306 T647 213Q736 213 794 299 T853 580Q
+853 762 792 850 T642 938Q549 938 487 852 T426 595Z" ></glyph>
+<glyph unicode="&#68;" horiz-adv-x="1487" 
+d="M170 1493L715 1493Q899 1493 996 1464 Q1126 1426 1218 1327 T1359 1085T1408 732Q
+1408 548 1362 414 Q1307 251 1204 150 Q1127 74 995 31 Q896 0 731 0 L170 
+0L170 1493ZM469 1237L469 256L694 256Q821 256 877 270 Q951 288 999 332 T
+1078 475T1109 746Q1109 918 1078 1010 T993 1153T853 1223Q790 1237 605 1237 Z" ></glyph>
+<glyph unicode="&#66;" horiz-adv-x="1487" 
+d="M170 1493L776 1493Q956 1493 1044 1478 T1202 1416T1318 1290T1365 1114Q1365 1008 
+1304 919 T1140 786Q1269 747 1338 652 T1408 429Q1408 328 1361 232 T1233 80T1033 
+10Q958 2 673 0 L170 0L170 1493ZM469 1237L469 896L672 896Q852 896 896 
+901 Q976 910 1021 954 T1066 1069Q1066 1137 1027 1180 T911 1232Q865 1237 646 1237 ZM
+469 640L469 256L749 256Q913 256 956 264 Q1024 276 1067 322 T1109 444Q1109 
+508 1076 553 T982 619T714 640Z" ></glyph>
+<glyph unicode="&#67;" horiz-adv-x="1487" 
+d="M1109 554L1408 469Q1339 231 1180 115 T777 0Q474 0 280 202 T85 754Q85 
+1125 281 1330 T798 1536Q1077 1536 1252 1362 Q1356 1259 1408 1066 L1109 1024Q1081 
+1142 992 1211 T777 1280Q602 1280 493 1161 T384 777Q384 495 490 375 T765 256Q
+890 256 980 328 T1109 554Z" ></glyph>
+<glyph unicode="&#83;" horiz-adv-x="1360" 
+d="M85 426L384 469Q409 337 487 275 T698 213Q838 213 910 271 T981 406Q981 
+456 950 491 T842 552Q790 572 602 624 Q362 690 264 782 Q128 912 128 1098 Q
+128 1218 192 1322 T377 1481T669 1536Q948 1536 1089 1408 T1237 1066L938 1066Q920 
+1180 858 1230 T672 1280Q545 1280 473 1225 Q426 1190 426 1130 Q426 1077 470 1038 Q
+526 990 742 932 T1060 818T1221 664T1280 424Q1280 294 1210 180 T1011 12T692 
+-42Q413 -42 264 77 T85 426Z" ></glyph>
+<glyph unicode="&#98;" horiz-adv-x="1232" 
+d="M128 0L128 1493L426 1493L426 1004Q551 1152 722 1152 Q908 1152 1030 1006 T1152 
+587Q1152 305 1024 152 T712 0Q622 0 535 33 T384 156L384 0L128 0ZM426 
+597Q426 419 474 334 Q540 213 650 213 Q734 213 794 299 T853 568Q853 765 
+793 852 T640 938Q548 938 487 854 T426 597Z" ></glyph>
+<glyph unicode="&#121;" horiz-adv-x="1147" 
+d="M32 1109L330 1109L576 281L821 1109L1120 1109L737 38L672 -148Q636 -239 603 
+-286 T528 -363T423 -410T283 -426Q204 -426 128 -410 L128 -200Q188 -213 236 -213 Q
+324 -213 367 -153 T432 0Z" ></glyph>
+<glyph unicode="&#82;" horiz-adv-x="1487" 
+d="M170 0L170 1493L791 1493Q1025 1493 1131 1454 T1301 1314T1365 1084Q1365 920 
+1274 813 T1000 678Q1092 619 1152 549 T1314 300L1493 0L1148 0L941 330Q822 
+510 779 558 T686 622T532 640L469 640L469 0L170 0ZM469 896L688 896Q900 
+896 953 912 T1036 969T1066 1070Q1066 1138 1027 1180 T916 1232Q880 1237 700 1237 L
+469 1237L469 896Z" ></glyph>
+<glyph unicode="&#100;" horiz-adv-x="1232" 
+d="M1109 0L853 0L853 156Q789 65 701 32 T524 0Q343 0 214 153 T85 580Q
+85 860 207 1006 T515 1152Q686 1152 810 1004 L810 1493L1109 1493L1109 0ZM384 
+597Q384 414 426 332 Q488 213 599 213 Q687 213 749 302 T810 568Q810 765 
+750 852 T597 938Q506 938 445 853 T384 597Z" ></glyph>
+</font>
+</defs>
+</svg>
+</div>
+</div>
+</div>
+<p class="usertext"><span class="c" style="font-weight: bold">Interpretation of Figure 1</span></p>
+<p class="usertext">Figure 1 shows that 70.6&#x0025; of rural patients were up to date on breast cancer screening compared with 79.4&#x0025; of urban patients. Rural patients fell below the overall screening rate of 76.4&#x0025; (dashed line), while urban patients were above it.</p>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX30" style="padding-bottom: 8px; padding-top: 1px">
+<div class="c">
+<script type="text/ecmascript">
+var SVG_IDX30_SVGRoot = null;
+var SVG_IDX30_TrueCoords = null;
+var SVG_IDX30_singleTip = null;
+var SVG_IDX30_singleBox = null;
+var SVG_IDX30_singleText = null;
+var SVG_IDX30_tiptspan = null;
+var SVG_IDX30_attrScale = 1;
+var SVG_IDX30_rightEdge = null;
+var SVG_IDX30_SVGHeight = null;
+var SVG_IDX30_SVGWidth = null;
+function SVG_IDX30_Init(anchor) {
+   SVG_IDX30_SVGRoot = document.getElementById(anchor);
+   SVG_IDX30_TrueCoords = SVG_IDX30_SVGRoot.createSVGPoint();
+   SVG_IDX30_singleTip = document.getElementById(anchor + '_singleTip1');
+   SVG_IDX30_singleBox = document.getElementById(anchor + '_singleBox1');
+   SVG_IDX30_singleText = document.getElementById(anchor + '_singleText1');
+   SVG_IDX30_tiptspan = document.getElementById(anchor + '_tiptspan1');
+   SVG_IDX30_tiptspan.firstChild.nodeValue = null;
+   SVG_IDX30_SVGRoot.addEventListener('mousemove', SVG_IDX30_ShowTooltip, false);
+   SVG_IDX30_SVGRoot.addEventListener('mouseout', SVG_IDX30_HideTooltip, false);
+   SVG_IDX30_SVGHeight = SVG_IDX30_SVGRoot.getAttributeNS(null, "height");
+   SVG_IDX30_SVGWidth = SVG_IDX30_SVGRoot.getAttributeNS(null, "width");
+   if (!isNaN(parseFloat(SVG_IDX30_SVGHeight)) && !isNaN(parseFloat(SVG_IDX30_SVGWidth)))
+      SVG_IDX30_GetHW();
+}
+function SVG_IDX30_GetHW()
+{
+    if (SVG_IDX30_SVGWidth != null && SVG_IDX30_SVGWidth != "") {
+       if (SVG_IDX30_SVGWidth.match(/%/)) {
+          var factor = parseFloat(SVG_IDX30_SVGWidth.replace(/%/,""))/100;
+          SVG_IDX30_SVGWidth = window.innerWidth * factor;
+       }
+       else if (SVG_IDX30_SVGWidth.match(/in/))
+          SVG_IDX30_SVGWidth = parseFloat(SVG_IDX30_SVGWidth.replace(/in/,""))*96;
+       else if (SVG_IDX30_SVGWidth.match(/cm/))
+          SVG_IDX30_SVGWidth = parseFloat(SVG_IDX30_SVGWidth.replace(/in/,""))*96/2.54;
+       else
+           SVG_IDX30_SVGWidth = parseFloat(SVG_IDX30_SVGWidth);
+    }
+    if (SVG_IDX30_SVGHeight != null && SVG_IDX30_SVGHeight != "") {
+       if (SVG_IDX30_SVGHeight.match(/%/)) {
+          var factor = parseFloat(SVG_IDX30_SVGHeight.replace(/%/,""))/100;
+          SVG_IDX30_SVGHeight = window.innerHeight * factor;
+       }
+       else if (SVG_IDX30_SVGHeight.match(/in/))
+          SVG_IDX30_SVGHeight = parseFloat(SVG_IDX30_SVGHeight.replace(/in/,""))*96;
+       else if (SVG_IDX30_SVGHeight.match(/cm/))
+          SVG_IDX30_SVGHeight = parseFloat(SVG_IDX30_SVGHeight.replace(/in/,""))*96/2.54;
+       else
+           SVG_IDX30_SVGHeight = parseFloat(SVG_IDX30_SVGHeight);
+    }
+}
+function SVG_IDX30_GetScaleFactors(evt)
+{
+   var zoomFactor = 1;
+   windowWidth  = (top.innerWidth==undefined)  ? window.innerWidth  : top.innerWidth;
+   windowHeight = (top.innerHeight==undefined) ? window.innerHeight : top.innerHeight;
+   SVG_IDX30_rightEdge = (SVG_IDX30_SVGWidth) ? SVG_IDX30_SVGWidth - window.pageXOffset : windowWidth;
+   if (parseFloat(SVG_IDX30_SVGWidth) > 0 || parseFloat(SVG_IDX30_SVGHeight) > 0)
+      var tipScale = 1.875;
+   else {
+      var tipXScale  = (screen.width/windowWidth) / SVG_IDX30_SVGRoot.currentScale;
+      var tipYScale  = (screen.height/windowHeight) / SVG_IDX30_SVGRoot.currentScale;
+      var tipScale   = (tipXScale + tipYScale)/2.0;
+   }
+   SVG_IDX30_attrScale = tipScale;
+   if (navigator.appName == 'Adobe SVG Viewer') {
+      if (screen.deviceXDPI != null && screen.logicalXDPI != null)
+         zoomFactor = screen.deviceXDPI/screen.logicalXDPI;
+      SVG_IDX30_attrScale = zoomFactor*tipScale;
+   }
+   else if (navigator.userAgent != null && navigator.userAgent != '') {
+      var ua = navigator.userAgent.toLowerCase();
+      if (ua.indexOf("msie") != -1 || ua.indexOf("trident") != -1) {
+         zoomFactor = screen.deviceXDPI/screen.logicalXDPI;
+         SVG_IDX30_attrScale = tipScale/zoomFactor;
+         SVG_IDX30_rightEdge /= zoomFactor;
+      }
+      else if (ua.indexOf("ipad") != -1) {
+         zoomFactor = SVG_IDX30_SVGRoot.clientWidth / window.innerWidth;
+         SVG_IDX30_attrScale = 1.5 / zoomFactor;
+         SVG_IDX30_rightEdge /= zoomFactor;
+      }
+      else if (ua.indexOf("opera") != -1)
+         SVG_IDX30_attrScale = tipScale;
+      else if (ua.indexOf("firefox") != -1)
+         SVG_IDX30_attrScale = tipScale;
+      else {
+         if (SVG_IDX30_SVGWidth > 0 || SVG_IDX30_SVGHeight > 0)
+            zoomFactor = 1;
+         else
+            zoomFactor = parseInt(document.defaultView.getComputedStyle(SVG_IDX30_SVGRoot, null).width,10)/
+                                  SVG_IDX30_SVGRoot.clientWidth;
+         SVG_IDX30_attrScale = tipScale/zoomFactor;
+         SVG_IDX30_rightEdge *= zoomFactor;
+      }
+   }
+}
+function SVG_IDX30_GetTrueCoords(evt)
+{
+   var trans = SVG_IDX30_SVGRoot.currentTranslate;
+   var scale = SVG_IDX30_SVGRoot.currentScale;
+   SVG_IDX30_GetScaleFactors();
+   var p1    = SVG_IDX30_SVGRoot.createSVGPoint();
+   var p2;
+      var m = SVG_IDX30_SVGRoot.getScreenCTM();
+      if (navigator.userAgent.toLowerCase().indexOf("ipad") != -1) {
+         p1.x = evt.clientX + window.pageXOffset;
+         p1.y = evt.clientY + window.pageYOffset;
+      }
+      else {
+      p1.x = evt.clientX;
+      p1.y = evt.clientY;
+      }
+      p2 = p1.matrixTransform(m.inverse());
+   SVG_IDX30_TrueCoords.x = Math.round(p2.x*100) / 100;
+   SVG_IDX30_TrueCoords.y = Math.round(p2.y*100) / 100;
+}
+function SVG_IDX30_HideTooltip( evt )
+{
+   SVG_IDX30_tiptspan.firstChild.nodeValue = null;
+   SVG_IDX30_singleTip.setAttributeNS(null, 'visibility', 'hidden');
+}
+function SVG_IDX30_ShowTooltip( evt )
+{
+   SVG_IDX30_GetTrueCoords( evt );
+   var targetElement = evt.target;
+   var tspanCount = targetElement.getElementsByTagName('desc').length;
+   if (tspanCount == 1) {
+      var targetTspan = targetElement.getElementsByTagName('desc').item(0);
+      if ( targetTspan) {
+         if (targetTspan.firstChild != null)
+            SVG_IDX30_tiptspan.firstChild.nodeValue = targetTspan.firstChild.nodeValue; }
+   }
+   if ( null != SVG_IDX30_tiptspan.firstChild.nodeValue &&  '' != SVG_IDX30_tiptspan.firstChild.nodeValue.trim() )
+   {
+      var outline = SVG_IDX30_singleText.getBBox();
+      SVG_IDX30_singleBox.setAttributeNS(null, 'transform', 'scale(' + SVG_IDX30_attrScale + ',' + SVG_IDX30_attrScale + ')' );
+      SVG_IDX30_singleText.setAttributeNS(null, 'transform', 'scale(' + SVG_IDX30_attrScale + ',' + SVG_IDX30_attrScale + ')' );
+      SVG_IDX30_singleTip.setAttributeNS(null, 'visibility', 'visible');
+      if (evt.clientX + ((outline.width + 8)/0.8) * SVG_IDX30_attrScale > SVG_IDX30_rightEdge) {
+         var xPos = SVG_IDX30_TrueCoords.x - parseInt((outline.width + 8)*SVG_IDX30_attrScale);
+         if (xPos < 0)
+            xPos = 0;
+      }
+      else
+         var xPos = SVG_IDX30_TrueCoords.x;
+      if (SVG_IDX30_TrueCoords.y < 16) {
+         var yPos = SVG_IDX30_TrueCoords.y + ((outline.height + 16)/0.8)*SVG_IDX30_attrScale;
+         if (yPos > windowHeight)
+            yPos = SVG_IDX30_TrueCoords.y - parseInt((outline.height + 8)*SVG_IDX30_attrScale);
+      }
+      else
+         var yPos = SVG_IDX30_TrueCoords.y - parseInt((outline.height + 8)*SVG_IDX30_attrScale);
+      if (Number(outline.width == 0))
+         SVG_IDX30_singleBox.setAttributeNS(null, 'width', outline.width);
+      else
+         SVG_IDX30_singleBox.setAttributeNS(null, 'width', outline.width + 8);
+      SVG_IDX30_singleBox.setAttributeNS(null, 'height', outline.height + 8);
+      SVG_IDX30_singleTip.setAttributeNS(null, 'transform', 'translate(' + xPos + ',' + yPos + ')');
+   }
+}
+</script>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" baseProfile="full" version="1.1" id="SVG_IDX30" onload='SVG_IDX30_Init("SVG_IDX30")' viewBox="-1 -1 641 481" height="480" width="640">
+<title>Figure 2. Percentage Up to Date on Screening by Insurance Type and Residence;</title>
+<desc id="desc_SVG_IDX30">The SGPlot Procedure</desc>
+<defs>
+<clipPath id="SVG_IDX30_clipPage1">
+<rect x="-1" y="-1" width="641" height="481"></rect>
+</clipPath>
+</defs>
+<g id="SVG_IDX30_Page1" clip-path="url(#SVG_IDX30_clipPage1)">
+<g transform=" scale(1, 1)">
+<rect x="0" y="0" width="639" height="479" style="fill: #FFFFFF; "></rect>
+<rect x="0" y="0" width="639" height="479" style="fill: #FFFFFF; "></rect>
+<rect x="0" y="0" width="639" height="479" style="stroke: #D1D1D1; stroke-width: 1; fill: none; "></rect>
+<g transform="matrix(1, 0, 0, 1, 11, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath0">
+<rect x="-1" y="-1" width="619" height="459" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath0)">
+<g transform="matrix(1, 0, 0, 1, 0, 23)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath1">
+<rect x="-1" y="-1" width="619" height="387" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath1)">
+<rect x="71.38449" y="2.44444" width="545.11793" height="335.26797" style="fill: #FFFFFF; "></rect>
+<path d="M70.88529 338.21132L616.00323 338.21132" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 271.95599L616.00323 271.95599" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 205.70065L616.00323 205.70065" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 139.44531L616.00323 139.44531" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 73.18997L616.00323 73.18997" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 6.93464L616.00323 6.93464" style="stroke: #E6E6E6; stroke-width: 1; fill: none; "></path>
+<defs>
+<clipPath id="SVG_IDX30_ClipPath2">
+<rect x="70" y="1" width="548" height="338" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath2)">
+<rect x="88.35702" y="104.36896" width="56.90791" height="233.84236" style="fill: #6F7EB3; "></rect>
+<rect x="88.35702" y="104.36896" width="56.90791" height="233.84236" style="stroke: #445694; stroke-width: 1; fill: none; "></rect>
+<rect x="145.26494" y="58.37512" width="56.90791" height="279.8362" style="fill: #D05B5B; "></rect>
+<rect x="145.26494" y="58.37512" width="56.90791" height="279.8362" style="stroke: #A23A2E; stroke-width: 1; fill: none; "></rect>
+<rect x="221.14216" y="128.40276" width="56.90791" height="209.80856" style="fill: #6F7EB3; "></rect>
+<rect x="221.14216" y="128.40276" width="56.90791" height="209.80856" style="stroke: #445694; stroke-width: 1; fill: none; "></rect>
+<rect x="278.05008" y="93.82688" width="56.90791" height="244.38444" style="fill: #D05B5B; "></rect>
+<rect x="278.05008" y="93.82688" width="56.90791" height="244.38444" style="stroke: #A23A2E; stroke-width: 1; fill: none; "></rect>
+<rect x="353.9273" y="88.06362" width="56.90791" height="250.1477" style="fill: #6F7EB3; "></rect>
+<rect x="353.9273" y="88.06362" width="56.90791" height="250.1477" style="stroke: #445694; stroke-width: 1; fill: none; "></rect>
+<rect x="410.83521" y="83.3831" width="56.90791" height="254.82822" style="fill: #D05B5B; "></rect>
+<rect x="410.83521" y="83.3831" width="56.90791" height="254.82822" style="stroke: #A23A2E; stroke-width: 1; fill: none; "></rect>
+<rect x="486.71243" y="117.3602" width="56.90791" height="220.85112" style="fill: #6F7EB3; "></rect>
+<rect x="486.71243" y="117.3602" width="56.90791" height="220.85112" style="stroke: #445694; stroke-width: 1; fill: none; "></rect>
+<rect x="543.62035" y="123.85582" width="56.90791" height="214.3555" style="fill: #D05B5B; "></rect>
+<rect x="543.62035" y="123.85582" width="56.90791" height="214.3555" style="stroke: #A23A2E; stroke-width: 1; fill: none; "></rect>
+<path d="M70.88529 338.21132L617.00161 338.21132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 103.81098, 100.37331)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000037;&#x000030;&#x00002E;&#x000036;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 160.7189, 54.37947)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000038;&#x000034;&#x00002E;&#x000035;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 236.59612, 124.40711)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000036;&#x000033;&#x00002E;&#x000033;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 293.50403, 89.83124)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000037;&#x000033;&#x00002E;&#x000038;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 369.38126, 84.06798)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000037;&#x000035;&#x00002E;&#x000035;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 426.28917, 79.38746)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000037;&#x000036;&#x00002E;&#x000039;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 502.16639, 113.36456)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000036;&#x000036;&#x00002E;&#x000037;&#x000025;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 559.07431, 119.86018)">
+<text textLength="26" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 9px; white-space: pre; ">&#x000036;&#x000034;&#x00002E;&#x000037;&#x000025;</text>
+</g>
+</g>
+<defs>
+<clipPath id="SVG_IDX30_ClipPath3">
+<rect x="-1" y="-1" width="619" height="387" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath3)">
+<path d="M70.88529 338.21132L617.00161 338.21132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M617.00161 338.21132L617.00161 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 1.94553L617.00161 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 338.21132L70.88529 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 338.21132L70.88529 1.94553" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M70.88529 338.21132L65.28213 338.21132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 43.78016, 342.21132)">
+<text textLength="18" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 271.95599L65.28213 271.95599" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 275.95599)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000032;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 205.70065L65.28213 205.70065" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 209.70065)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000034;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 139.44531L65.28213 139.44531" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 143.44531)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000036;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 73.18997L65.28213 73.18997" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 36.78016, 77.18997)">
+<text textLength="25" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000038;&#x000030;&#x000025;</text>
+</g>
+<path d="M70.88529 6.93464L65.28213 6.93464" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 29.78016, 10.93464)">
+<text textLength="32" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000031;&#x000030;&#x000030;&#x000025;</text>
+</g>
+<g transform="matrix(0, -1, 1, 0, 12.77226, 225.57843)">
+<text textLength="111" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 13px; white-space: pre; ">&#x000050;&#x000065;&#x000072;&#x000063;&#x000065;&#x00006E;&#x000074;&#x000020;&#x000055;&#x000070;&#x000020;&#x000074;&#x00006F;&#x000020;&#x000044;&#x000061;&#x000074;&#x000065;</text>
+</g>
+<path d="M70.88529 338.21132L617.00161 338.21132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<path d="M144.76575 338.21132L144.76575 343.81132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 110.76575, 358.31132)">
+<text textLength="68" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000043;&#x00006F;&#x00006D;&#x00006D;&#x000065;&#x000072;&#x000063;&#x000069;&#x000061;&#x00006C;</text>
+</g>
+<path d="M277.55088 338.21132L277.55088 343.81132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 253.05088, 358.31132)">
+<text textLength="49" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x00004D;&#x000065;&#x000064;&#x000069;&#x000063;&#x000061;&#x000069;&#x000064;</text>
+</g>
+<path d="M410.33602 338.21132L410.33602 343.81132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 385.33602, 358.31132)">
+<text textLength="50" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x00004D;&#x000065;&#x000064;&#x000069;&#x000063;&#x000061;&#x000072;&#x000065;</text>
+</g>
+<path d="M543.12116 338.21132L543.12116 343.81132" style="stroke: #989EA1; stroke-width: 1; fill: none; "></path>
+<g transform="matrix(1, 0, 0, 1, 514.12116, 358.31132)">
+<text textLength="58" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000055;&#x00006E;&#x000069;&#x00006E;&#x000073;&#x000075;&#x000072;&#x000065;&#x000064;</text>
+</g>
+<g transform="matrix(1, 0, 0, 1, 300.44264, 380.31132)">
+<text textLength="88" lengthAdjust="spacingAndGlyphs" x="0" y="0.5" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 13px; white-space: pre; ">&#x000049;&#x00006E;&#x000073;&#x000075;&#x000072;&#x000061;&#x00006E;&#x000063;&#x000065;&#x000020;&#x000054;&#x000079;&#x000070;&#x000065;</text>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 247, 409)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath4">
+<rect x="-1" y="-1" width="196" height="29" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath4)">
+<rect x="0" y="10" width="194" height="17" style="fill: #FFFFFF; "></rect>
+<rect x="0" y="10" width="194" height="17" style="stroke: #D1D1D1; stroke-width: 1; fill: none; "></rect>
+<g transform="matrix(1, 0, 0, 1, 192, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath5">
+<rect x="-1" y="-1" width="3" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath5)">
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 133, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath6">
+<rect x="-1" y="-1" width="5" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath6)">
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 66, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath7">
+<rect x="-1" y="-1" width="17" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath7)">
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 1, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath8">
+<rect x="-1" y="-1" width="5" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath8)">
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 152, 12)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath9">
+<rect x="-1" y="-1" width="41" height="15" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath9)">
+<text textLength="34" lengthAdjust="spacingAndGlyphs" x="3" y="11" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000055;&#x000072;&#x000062;&#x000061;&#x00006E;</text>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 137, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath10">
+<rect x="-1" y="-1" width="16" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath10)">
+<rect x="3" y="3" width="8" height="8" style="fill: #D05B5B; "></rect>
+<rect x="3" y="3" width="8" height="8" style="stroke: #A23A2E; stroke-width: 1; fill: none; stroke-linecap: square; "></rect>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 97, 12)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath11">
+<rect x="-1" y="-1" width="37" height="15" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath11)">
+<text textLength="30" lengthAdjust="spacingAndGlyphs" x="3" y="11" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 12px; white-space: pre; ">&#x000052;&#x000075;&#x000072;&#x000061;&#x00006C;</text>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 82, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath12">
+<rect x="-1" y="-1" width="16" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath12)">
+<rect x="3" y="3" width="8" height="8" style="fill: #6F7EB3; "></rect>
+<rect x="3" y="3" width="8" height="8" style="stroke: #445694; stroke-width: 1; fill: none; stroke-linecap: square; "></rect>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 5, 11)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath13">
+<rect x="-1" y="-1" width="62" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath13)">
+<text textLength="61" lengthAdjust="spacingAndGlyphs" x="0" y="12" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 13px; white-space: pre; ">&#x000052;&#x000065;&#x000073;&#x000069;&#x000064;&#x000065;&#x00006E;&#x000063;&#x000065;</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="SVG_IDX30_ClipPath14">
+<rect x="-1" y="-1" width="619" height="24" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath14)">
+<g transform="matrix(1, 0, 0, 1, 21, 0)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath15">
+<rect x="-1" y="-1" width="577" height="19" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath15)">
+<text textLength="569" lengthAdjust="spacingAndGlyphs" x="3.5" y="13.5791" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font7', 'Arial', sans-serif; font-size: 15px; font-weight: bold; white-space: pre; ">&#x000046;&#x000069;&#x000067;&#x000075;&#x000072;&#x000065;&#x000020;&#x000032;&#x00002E;&#x000020;&#x000050;&#x000065;&#x000072;&#x000063;&#x000065;&#x00006E;&#x000074;&#x000061;&#x000067;&#x000065;&#x000020;&#x000055;&#x000070;&#x000020;&#x000074;&#x00006F;&#x000020;&#x000044;&#x000061;&#x000074;&#x000065;&#x000020;&#x00006F;&#x00006E;&#x000020;&#x000053;&#x000063;&#x000072;&#x000065;&#x000065;&#x00006E;&#x000069;&#x00006E;&#x000067;&#x000020;&#x000062;&#x000079;&#x000020;&#x000049;&#x00006E;&#x000073;&#x000075;&#x000072;&#x000061;&#x00006E;&#x000063;&#x000065;&#x000020;&#x000054;&#x000079;&#x000070;&#x000065;&#x000020;&#x000061;&#x00006E;&#x000064;&#x000020;&#x000052;&#x000065;&#x000073;&#x000069;&#x000064;&#x000065;&#x00006E;&#x000063;&#x000065;</text>
+</g>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 0, 437)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath16">
+<rect x="-1" y="-1" width="619" height="22" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath16)">
+<g transform="matrix(1, 0, 0, 1, 0, 5)">
+<defs>
+<clipPath id="SVG_IDX30_ClipPath17">
+<rect x="-1" y="-1" width="481" height="17" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath17)">
+<text textLength="473" lengthAdjust="spacingAndGlyphs" x="3" y="9.958" style="fill: #000000; font-family: 'SVG_IDX30_Arial Font3', 'Arial', sans-serif; font-size: 11px; white-space: pre; ">&#x00004E;&#x00006F;&#x000074;&#x000065;&#x00003A;&#x000020;&#x00004F;&#x00006E;&#x00006C;&#x000079;&#x000020;&#x000036;&#x000020;&#x000072;&#x000075;&#x000072;&#x000061;&#x00006C;&#x000020;&#x000061;&#x00006E;&#x000064;&#x000020;&#x000031;&#x000037;&#x000020;&#x000075;&#x000072;&#x000062;&#x000061;&#x00006E;&#x000020;&#x000070;&#x000061;&#x000074;&#x000069;&#x000065;&#x00006E;&#x000074;&#x000073;&#x000020;&#x000077;&#x000065;&#x000072;&#x000065;&#x000020;&#x000075;&#x00006E;&#x000069;&#x00006E;&#x000073;&#x000075;&#x000072;&#x000065;&#x000064;&#x00003B;&#x000020;&#x000070;&#x000065;&#x000072;&#x000063;&#x000065;&#x00006E;&#x000074;&#x000061;&#x000067;&#x000065;&#x000073;&#x000020;&#x000066;&#x00006F;&#x000072;&#x000020;&#x000074;&#x000068;&#x000069;&#x000073;&#x000020;&#x000067;&#x000072;&#x00006F;&#x000075;&#x000070;&#x000020;&#x000061;&#x000072;&#x000065;&#x000020;&#x000075;&#x00006E;&#x000073;&#x000074;&#x000061;&#x000062;&#x00006C;&#x000065;&#x00002E;</text>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1, 0, 0, 1, 0, 23)">
+</g>
+<defs>
+<clipPath id="SVG_IDX30_ClipPath18">
+<rect x="70" y="1" width="548" height="338" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath18)">
+</g>
+<defs>
+<clipPath id="SVG_IDX30_ClipPath19">
+<rect x="-1" y="-1" width="619" height="459" ></rect>
+</clipPath>
+</defs>
+<g clip-path="url(#SVG_IDX30_ClipPath19)">
+</g>
+</g>
+</g>
+</g>
+<rect x="0" y="0" width="640" height="480" fill="#FFFFFF" fill-opacity="0" aria-hidden="true">
+<desc>The SGPlot Procedure</desc>
+</rect>
+</g>
+<g id="SVG_IDX30_singleTip1" visibility="hidden" pointer-events="none">
+   <rect id="SVG_IDX30_singleBox1" x="0" y="0" width="88" height="20" rx="2" ry="2" fill="white" stroke="black" stroke-width="0.8" opacity="0.8"></rect>
+   <text id="SVG_IDX30_singleText1" x="5" y="8" font-family="'Albany AMT', sans-serif" font-size="6"><tspan id="SVG_IDX30_tiptspan1" x="4" class="tiptext"><![CDATA[ ]]></tspan></text>
+</g>
+<defs>
+<style type="text/css"><![CDATA[
+    tspan.tiptext { white-space: pre }
+]]></style>
+</defs>
+<defs>
+<style type="text/css"><![CDATA[
+  @font-face {
+      font-family: "SVG_IDX30_Arial Font3";
+      src: url("#SVG_IDX30_Font3") format("svg")
+      }
+]]></style>
+<font id="SVG_IDX30_Font3" horiz-adv-x="6144" >
+   <font-face      font-family="SVG_IDX30_Arial Font3"
+    units-per-em="2048" ascent="1854" descent="-434" >
+      <font-face-src>
+         <font-face-name name="SVG_IDX30_Arial Font3"></font-face-name>
+      </font-face-src>
+   </font-face>
+<missing-glyph><path d="M0 0v4992h3456v-4992h-3456" fill="none"></path>
+</missing-glyph>
+<glyph unicode="&#40;" horiz-adv-x="680" 
+d="M469 -426Q326 -238 227 12 T128 534Q128 772 202 990 Q288 1242 469 1493 L597 
+1493Q476 1285 437 1196 Q376 1058 341 908 Q298 722 298 533 Q298 52 597 -426 Z" ></glyph>
+<glyph unicode="&#47;" horiz-adv-x="552" 
+d="M0 0L426 1493L602 1493L175 0L0 0Z" ></glyph>
+<glyph unicode="&#104;" horiz-adv-x="1147" 
+d="M128 0L128 1493L298 1493L298 991Q432 1152 635 1152 Q760 1152 852 1102 T984 
+966T1024 714L1024 0L853 0L853 709Q853 852 789 916 T607 981Q519 981 
+441 937 T331 819T298 612L298 0L128 0Z" ></glyph>
+<glyph unicode="&#65;" horiz-adv-x="1360" 
+d="M-8 0L590 1493L732 1493L1331 0L1152 0L978 469L344 469L170 0L-8 
+0ZM408 640L914 640L776 1012Q708 1198 661 1322 Q608 1180 556 1041 Z" ></glyph>
+<glyph unicode="&#103;" horiz-adv-x="1147" 
+d="M128 -85L298 -128Q310 -190 361 -218 Q429 -256 548 -256 Q676 -256 745 -210 T
+840 -82Q854 -32 853 128 Q732 0 553 0 Q330 0 207 167 T85 569Q85 730 
+140 867 T299 1077T544 1152Q731 1152 853 981 L853 1109L1024 1109L1024 164Q1024 
+-90 973 -196 T814 -365T546 -426Q356 -426 240 -341 T128 -85ZM256 583Q256 368 
+341 269 T554 170Q681 170 767 269 T853 577Q853 777 764 879 T551 981Q428 
+981 342 881 T256 583Z" ></glyph>
+<glyph unicode="&#55;" horiz-adv-x="1147" 
+d="M85 1322L85 1493L1066 1493L1066 1355Q917 1202 770 945 T543 418Q485 227 469 
+0 L298 0Q302 179 377 433 T595 924T896 1322Z" ></glyph>
+<glyph unicode="&#48;" horiz-adv-x="1147" 
+d="M85 746Q85 1005 140 1174 T303 1418T576 1493Q697 1493 799 1446 T950 1309T1032 
+1091T1066 746Q1066 488 1012 320 T849 75T576 0Q358 0 234 130 Q85 334 
+85 746ZM256 746Q256 378 348 274 T576 170Q711 170 803 275 T896 746Q896 
+1094 809 1208 T574 1322Q438 1322 346 1222 Q256 1093 256 746Z" ></glyph>
+<glyph unicode="&#46;" horiz-adv-x="552" 
+d="M170 0L170 170L341 170L341 0L170 0Z" ></glyph>
+<glyph unicode="&#54;" horiz-adv-x="1147" 
+d="M1024 1109L853 1109Q827 1207 778 1251 Q698 1322 581 1322 Q487 1322 394 1278 Q
+322 1222 269 1113 T213 786Q283 885 385 933 T598 981Q793 981 929 848 T1066 
+504Q1066 364 1003 245 T830 63T581 0Q343 0 193 165 T42 709Q42 1133 206 
+1326 Q348 1493 590 1493 Q770 1493 886 1391 T1024 1109ZM213 507Q213 418 260 337 T
+380 213T567 170Q723 170 809 258 T896 498Q896 643 811 727 T558 810Q414 
+810 314 727 T213 507Z" ></glyph>
+<glyph unicode="&#37;" horiz-adv-x="1827" 
+d="M128 1098Q128 1263 203 1378 T421 1493Q552 1493 639 1390 T725 1087Q725 892 638 
+787 T423 682Q296 682 212 786 T128 1098ZM426 1365Q353 1365 304 1304 T256 1080Q
+256 932 305 871 T426 810Q500 810 548 871 T597 1094Q597 1244 548 1304 T426 
+1365ZM427 0L1249 1493L1390 1493L568 0L427 0ZM1109 416Q1109 581 1184 696 T
+1403 810Q1534 810 1620 707 T1706 404Q1706 210 1619 105 T1404 0Q1278 0 1193 
+104 T1109 416ZM1408 682Q1334 682 1285 621 T1237 397Q1237 250 1286 189 T1406 128Q
+1482 128 1530 189 T1578 412Q1578 561 1529 622 T1408 682Z" ></glyph>
+<glyph unicode="&#56;" horiz-adv-x="1147" 
+d="M340 816Q232 857 180 933 T128 1115Q128 1275 249 1384 T573 1493Q776 1493 900 
+1381 T1024 1110Q1024 1008 972 932 T817 816Q939 772 1002 674 T1066 442Q1066 254 
+931 127 T576 0Q355 0 220 128 T85 446Q85 589 151 685 T340 816ZM298 1114Q
+298 1018 365 957 T578 896Q720 896 787 956 T853 1105Q853 1197 784 1260 T576 
+1322Q435 1322 367 1261 T298 1114ZM256 450Q256 378 284 311 T400 207T577 170Q
+737 170 816 248 T896 445Q896 566 814 646 T571 725Q414 725 335 647 T256 
+450Z" ></glyph>
+<glyph unicode="&#52;" horiz-adv-x="1147" 
+d="M725 0L725 341L42 341L42 512L768 1493L896 1493L896 512L1066 512L1066 
+341L896 341L896 0L725 0ZM725 512L725 1163L244 512L725 512Z" ></glyph>
+<glyph unicode="&#53;" horiz-adv-x="1147" 
+d="M85 426L256 426Q278 299 350 235 T560 170Q733 170 814 267 T896 524Q896 
+677 823 765 T573 853Q462 853 401 806 T298 682L128 725L298 1493L981 1493L
+981 1322L434 1322L338 925Q469 1024 613 1024 Q804 1024 935 887 T1066 536Q1066 
+332 949 182 Q807 0 560 0 Q358 0 230 117 T85 426Z" ></glyph>
+<glyph unicode="&#51;" horiz-adv-x="1147" 
+d="M85 426L256 469Q290 310 360 240 T568 170Q727 170 811 256 T896 468Q896 
+588 808 667 T584 745Q528 745 446 725 L468 896Q487 894 498 894 Q618 894 
+714 948 T810 1115Q810 1205 737 1264 T547 1322Q432 1322 355 1258 T256 1066L85 
+1109Q119 1292 239 1392 T539 1493Q663 1493 767 1443 T926 1306T981 1122Q981 1030 
+930 954 T779 833Q909 802 987 706 T1066 466Q1066 271 923 135 T562 0Q364 
+0 234 118 T85 426Z" ></glyph>
+<glyph unicode="&#57;" horiz-adv-x="1147" 
+d="M128 384L298 384Q321 272 384 221 T547 170Q632 170 706 205 T811 298T869 
+456T896 668Q896 680 896 704 Q840 618 743 565 T534 512Q346 512 215 645 T
+85 995Q85 1219 219 1356 T554 1493Q700 1493 820 1416 T1003 1197T1066 786Q1066 
+506 1005 339 T824 86T540 0Q368 0 259 100 T128 384ZM896 999Q896 1148 
+815 1235 T585 1322Q431 1322 343 1228 T256 984Q256 850 338 766 T580 682Q718 
+682 807 766 T896 999Z" ></glyph>
+<glyph unicode="&#50;" horiz-adv-x="1147" 
+d="M1024 170L1024 0L42 0Q40 64 66 124 Q106 222 196 313 T435 517Q667 
+722 760 838 T853 1066Q853 1174 772 1248 T560 1322Q422 1322 340 1243 T256 1024L
+85 1066Q104 1274 229 1384 T564 1493Q776 1493 900 1373 T1024 1075Q1024 984 987 
+897 T865 714T594 452Q430 316 380 268 T299 170Z" ></glyph>
+<glyph unicode="&#49;" horiz-adv-x="1147" 
+d="M768 0L597 0L597 1163Q528 1100 415 1037 T213 943L213 1120Q372 1192 490 
+1294 T658 1493L768 1493L768 0Z" ></glyph>
+<glyph unicode="&#80;" horiz-adv-x="1360" 
+d="M170 0L170 1493L718 1493Q863 1493 940 1478 Q1047 1460 1119 1408 T1236 1262T
+1280 1056Q1280 864 1159 730 T722 597L341 597L341 0L170 0ZM341 768L742 
+768Q942 768 1025 842 T1109 1050Q1109 1148 1060 1217 T930 1308Q878 1322 738 1322 L
+341 1322L341 768Z" ></glyph>
+<glyph unicode="&#101;" horiz-adv-x="1147" 
+d="M894 384L1061 341Q1017 179 898 89 T592 0Q359 0 222 149 T85 566Q85 
+844 223 998 T582 1152Q796 1152 931 997 T1066 563Q1066 546 1066 512 L256 512Q
+266 346 361 258 T596 170Q702 170 776 221 T894 384ZM256 682L896 682Q883 
+814 822 879 Q730 981 582 981 Q448 981 357 900 T256 682Z" ></glyph>
+<glyph unicode="&#114;" horiz-adv-x="680" 
+d="M128 0L128 1109L256 1109L256 982Q326 1086 385 1119 T516 1152Q619 1152 725 
+1082 L658 911Q586 981 515 981 Q452 981 401 942 T330 835Q298 730 298 606 L
+298 0L128 0Z" ></glyph>
+<glyph unicode="&#99;" horiz-adv-x="1020" 
+d="M853 426L1024 384Q994 204 873 102 T575 0Q354 0 219 148 T85 572Q85 
+750 141 884 T313 1085T562 1152Q733 1152 842 1063 T981 810L810 768Q785 874 
+721 927 T566 981Q428 981 342 884 T256 576Q256 364 343 267 T570 170Q682 
+170 758 233 T853 426Z" ></glyph>
+<glyph unicode="&#110;" horiz-adv-x="1147" 
+d="M128 0L128 1109L298 1109L298 958Q420 1152 648 1152 Q748 1152 831 1115 T955 
+1019T1013 878Q1024 825 1024 692 L1024 0L853 0L853 681Q853 798 830 855 T
+748 947T609 981Q482 981 390 904 T298 612L298 0L128 0Z" ></glyph>
+<glyph unicode="&#116;" horiz-adv-x="552" 
+d="M512 175L554 16Q479 0 419 0 Q322 0 268 31 T192 112T170 326L170 938L
+42 938L42 1109L170 1109L170 1372L341 1480L341 1109L512 1109L512 938L341 
+938L341 318Q341 240 350 218 T379 183T437 170Q466 170 512 175Z" ></glyph>
+<glyph unicode="&#32;" horiz-adv-x="552" 
+></glyph>
+<glyph unicode="&#85;" horiz-adv-x="1487" 
+d="M1152 1493L1322 1493L1322 620Q1322 393 1272 259 T1092 41T750 -42Q544 -42 413 
+30 T226 241T170 620L170 1493L341 1493L341 615Q341 417 379 323 T508 179T
+732 128Q959 128 1055 228 T1152 615Z" ></glyph>
+<glyph unicode="&#112;" horiz-adv-x="1147" 
+d="M128 -426L128 1109L298 1109L298 960Q357 1056 431 1104 T610 1152Q748 1152 854 
+1079 T1012 874T1066 584Q1066 415 1005 279 T830 72T587 0Q494 0 420 44 T
+298 154L298 -426L128 -426ZM298 566Q298 364 385 267 T594 170Q718 170 807 
+271 T896 581Q896 782 809 881 T602 981Q482 981 390 875 T298 566Z" ></glyph>
+<glyph unicode="&#111;" horiz-adv-x="1147" 
+d="M85 576Q85 882 247 1029 Q382 1152 576 1152 Q792 1152 929 1003 T1066 591Q1066 
+378 1005 256 T829 67T576 0Q356 0 220 148 T85 576ZM256 576Q256 373 347 
+272 T576 170Q714 170 805 272 T896 582Q896 778 804 880 T576 981Q438 981 
+347 880 T256 576Z" ></glyph>
+<glyph unicode="&#68;" horiz-adv-x="1487" 
+d="M170 0L170 1493L686 1493Q860 1493 952 1472 Q1081 1442 1172 1364 Q1290 1265 
+1349 1110 T1408 754Q1408 584 1368 453 T1266 236T1130 100T951 25T710 0ZM341 
+170L684 170Q843 170 933 198 T1077 276Q1152 347 1195 467 T1237 758Q1237 994 
+1154 1121 T953 1292Q868 1322 678 1322 L341 1322L341 170Z" ></glyph>
+<glyph unicode="&#97;" horiz-adv-x="1147" 
+d="M853 128Q759 58 664 29 T459 0Q279 0 182 89 T85 316Q85 396 122 463 T
+218 571T352 632Q408 647 518 660 Q745 688 852 725 Q853 761 853 771 Q853 
+878 800 922 Q728 981 586 981 Q454 981 391 934 T298 768L128 810Q152 928 
+207 1001 T367 1113T610 1152Q747 1152 832 1118 T958 1032T1014 903Q1024 854 1024 
+734 L1024 495Q1024 245 1032 161 T1066 0L896 0Q862 54 853 128ZM853 554Q
+746 518 532 492 Q411 477 361 458 T283 404T256 326Q256 259 315 215 T489 
+170Q602 170 691 214 T820 330Q852 386 852 494 Z" ></glyph>
+<glyph unicode="&#67;" horiz-adv-x="1487" 
+d="M1237 518L1408 466Q1346 218 1184 87 T788 -42Q546 -42 395 57 T164 348T85 
+758Q85 996 173 1174 T424 1444T782 1536Q1004 1536 1155 1419 T1365 1092L1194 1045Q
+1140 1212 1036 1289 T776 1365Q596 1365 475 1280 T305 1053T256 759Q256 564 315 
+418 T499 200T770 128Q948 128 1071 226 T1237 518Z" ></glyph>
+<glyph unicode="&#109;" horiz-adv-x="1700" 
+d="M128 0L128 1109L298 1109L298 963Q348 1048 429 1100 T616 1152Q732 1152 807 
+1098 T912 950Q1040 1152 1245 1152 Q1406 1152 1492 1059 T1578 773L1578 0L1408 
+0L1408 706Q1408 820 1389 870 T1323 950T1210 981Q1093 981 1016 902 T938 651L938 
+0L768 0L768 728Q768 854 722 918 T572 981Q493 981 426 939 T329 815T298 
+581L298 0L128 0Z" ></glyph>
+<glyph unicode="&#105;" horiz-adv-x="425" 
+d="M128 1322L128 1493L298 1493L298 1322L128 1322ZM128 0L128 1109L298 1109L298 
+0L128 0Z" ></glyph>
+<glyph unicode="&#108;" horiz-adv-x="425" 
+d="M128 0L128 1493L298 1493L298 0L128 0Z" ></glyph>
+<glyph unicode="&#77;" horiz-adv-x="1657" 
+d="M170 0L170 1493L462 1493L770 455Q812 310 832 238 Q853 318 899 473 L1201 
+1493L1493 1493L1493 0L1322 0L1322 1322L942 0L722 0L341 1322L341 0L170 
+0Z" ></glyph>
+<glyph unicode="&#100;" horiz-adv-x="1147" 
+d="M853 0L853 182Q750 0 550 0 Q421 0 313 72 T145 275T85 574Q85 740 
+140 874 T305 1080T550 1152Q649 1152 727 1105 T853 984L853 1493L1024 1493L1024 
+0L853 0ZM256 575Q256 372 345 271 T558 170Q681 170 767 267 T853 560Q
+853 778 765 879 T549 981Q424 981 340 883 T256 575Z" ></glyph>
+<glyph unicode="&#115;" horiz-adv-x="1020" 
+d="M85 341L256 384Q270 280 338 225 T527 170Q649 170 708 219 T768 332Q768 
+391 710 424 Q670 448 534 483 Q352 536 278 574 T166 680T128 830Q128 904 
+158 968 T242 1074Q282 1106 350 1129 T498 1152Q616 1152 705 1116 T837 1018T896 
+853L725 810Q714 891 661 936 T511 981Q396 981 347 942 T298 850Q298 817 
+318 790 Q339 763 382 745 Q407 735 529 701 Q706 648 780 613 T896 514T938 
+352Q938 258 888 174 T741 45T524 0Q324 0 219 86 T85 341Z" ></glyph>
+<glyph unicode="&#117;" horiz-adv-x="1147" 
+d="M853 0L853 196Q724 0 504 0 Q406 0 322 36 T197 129T139 265Q128 320 
+128 437 L128 1109L298 1109L298 515Q298 373 310 324 Q329 252 390 211 T541 
+170Q630 170 709 212 T820 326T853 536L853 1109L1024 1109L1024 0L853 
+0Z" ></glyph>
+<glyph unicode="&#73;" horiz-adv-x="510" 
+d="M170 0L170 1493L341 1493L341 0L170 0Z" ></glyph>
+<glyph unicode="&#84;" horiz-adv-x="1190" 
+d="M512 0L512 1322L42 1322L42 1493L1152 1493L1152 1322L682 1322L682 0L512 
+0Z" ></glyph>
+<glyph unicode="&#121;" horiz-adv-x="977" 
+d="M128 -405L85 -240Q146 -256 192 -256 Q254 -256 292 -235 T353 -177Q370 -149 410 
+-38 Q415 -22 426 7 L42 1109L220 1109L436 510Q477 396 532 270 Q551 333 
+566 453 L768 1109L944 1109L594 -30Q530 -198 494 -261 Q448 -346 387 -386 T242 
+-426Q190 -426 128 -405Z" ></glyph>
+<glyph unicode="&#98;" horiz-adv-x="1147" 
+d="M298 0L128 0L128 1493L298 1493L298 987Q416 1152 600 1152 Q702 1152 792 
+1111 T942 995T1033 816T1066 592Q1066 309 928 154 T599 0Q407 0 298 181 ZM
+298 584Q298 394 352 309 Q442 170 593 170 Q716 170 806 272 T896 576Q896 
+784 810 882 T601 981Q478 981 388 879 T298 584Z" ></glyph>
+<glyph unicode="&#82;" horiz-adv-x="1487" 
+d="M170 0L170 1493L798 1493Q995 1493 1097 1453 T1261 1311T1322 1087Q1322 929 1221 
+820 T908 682Q972 639 1004 597 Q1075 506 1148 408 L1392 0L1198 0L1003 312Q
+918 447 863 519 T764 625T675 674Q642 682 567 682 L341 682L341 0L170 
+0ZM341 853L760 853Q893 853 978 880 T1107 965T1152 1092Q1152 1192 1069 1257 T
+806 1322L341 1322L341 853Z" ></glyph>
+<glyph unicode="&#78;" horiz-adv-x="1487" 
+d="M170 0L170 1493L354 1493L1152 269L1152 1493L1322 1493L1322 0L1138 0L341 
+1224L341 0L170 0Z" ></glyph>
+<glyph unicode="&#58;" horiz-adv-x="552" 
+d="M170 938L170 1109L341 1109L341 938L170 938ZM170 0L170 170L341 170L341 
+0L170 0Z" ></glyph>
+<glyph unicode="&#79;" horiz-adv-x="1572" 
+d="M85 726Q85 1106 282 1321 T790 1536Q994 1536 1157 1435 T1407 1153T1493 744Q1493 
+512 1403 329 T1147 51T789 -42Q581 -42 417 61 T169 345T85 525ZM256 724Q
+256 446 407 287 T788 128Q1021 128 1172 289 T1322 745Q1322 932 1258 1072 T1070 
+1288T791 1365Q572 1365 414 1217 T256 724Z" ></glyph>
+<glyph unicode="&#119;" horiz-adv-x="1402" 
+d="M324 0L-21 1109L154 1109L350 446L402 230Q405 247 450 446 L615 1109L796 
+1109L962 440L1002 254L1058 460L1254 1109L1429 1109L1077 0L910 0L752 630L
+704 853L498 0L324 0Z" ></glyph>
+<glyph unicode="&#59;" horiz-adv-x="552" 
+d="M170 938L170 1109L341 1109L341 938L170 938ZM170 0L170 170L341 170L341 
+0Q341 -116 310 -188 T213 -298L170 -221Q212 -195 233 -145 T255 0Z" ></glyph>
+<glyph unicode="&#102;" horiz-adv-x="552" 
+d="M170 0L170 938L0 938L0 1109L170 1109L170 1210Q170 1306 188 1352 Q213 
+1415 276 1454 T456 1493Q532 1493 624 1474 L597 1314Q541 1322 491 1322 Q409 1322 
+375 1294 T341 1188L341 1109L554 1109L554 938L341 938L341 0L170 0Z" ></glyph>
+</font>
+<style type="text/css"><![CDATA[
+  @font-face {
+      font-family: "SVG_IDX30_Arial Font7";
+      font-weight: bold;
+      src: url("#SVG_IDX30_Font7") format("svg")
+      }
+]]></style>
+<font id="SVG_IDX30_Font7" horiz-adv-x="6144" >
+   <font-face      font-family="SVG_IDX30_Arial Font7"
+    font-weight="bold"    units-per-em="2048" ascent="1854" descent="-434" >
+      <font-face-src>
+         <font-face-name name="SVG_IDX30_Arial Font7"></font-face-name>
+      </font-face-src>
+   </font-face>
+<missing-glyph><path d="M0 0v4992h3456v-4992h-3456" fill="none"></path>
+</missing-glyph>
+<glyph unicode="&#40;" horiz-adv-x="680" 
+d="M597 -426L384 -426Q238 -196 161 52 T85 534Q85 823 178 1080 Q259 1304 384 
+1493 L597 1493Q475 1190 429 978 T384 528Q384 364 411 192 T486 -134Q518 -236 
+597 -426Z" ></glyph>
+<glyph unicode="&#47;" horiz-adv-x="552" 
+d="M-4 0L337 1493L554 1493L213 0L-4 0Z" ></glyph>
+<glyph unicode="&#104;" horiz-adv-x="1232" 
+d="M426 1493L426 993Q562 1152 750 1152 Q846 1152 924 1113 T1041 1016T1095 884T
+1109 660L1109 0L810 0L810 604Q810 784 795 833 T741 910T646 938Q579 
+938 527 902 T451 791T426 573L426 0L128 0L128 1493L426 1493Z" ></glyph>
+<glyph unicode="&#65;" horiz-adv-x="1402" 
+d="M1408 0L1094 0L987 341L423 341L316 0L0 0L510 1493L894 1493L1408 
+0ZM906 597L704 1237L503 597L906 597Z" ></glyph>
+<glyph unicode="&#103;" horiz-adv-x="1232" 
+d="M128 -85L426 -128Q434 -172 462 -189 Q501 -213 584 -213 Q690 -213 744 -184 Q
+780 -164 798 -122 Q810 -91 810 -8 L810 128Q714 0 522 0 Q308 0 183 192 Q
+85 344 85 569 Q85 852 213 1002 T532 1152Q729 1152 853 980 L853 1109L1109 
+1109L1109 128Q1109 -64 1079 -160 T993 -310T846 -395T614 -426Q349 -426 238 -339 T
+126 -117Q126 -104 128 -85ZM384 580Q384 390 443 301 T589 213Q682 213 746 
+304 T810 572Q810 758 749 848 T594 938Q502 938 443 850 T384 580Z" ></glyph>
+<glyph unicode="&#70;" horiz-adv-x="1232" 
+d="M170 0L170 1493L1152 1493L1152 1237L469 1237L469 896L1066 896L1066 640L469 
+640L469 0L170 0Z" ></glyph>
+<glyph unicode="&#105;" horiz-adv-x="552" 
+d="M128 1237L128 1493L426 1493L426 1237L128 1237ZM128 0L128 1109L426 1109L426 
+0L128 0Z" ></glyph>
+<glyph unicode="&#117;" horiz-adv-x="1232" 
+d="M853 0L853 159Q793 74 696 37 T491 0Q381 0 293 48 T167 183T128 422L
+128 1109L426 1109L426 608Q426 378 441 326 T495 243T594 213Q662 213 716 
+253 T790 354T810 649L810 1109L1109 1109L1109 0L853 0Z" ></glyph>
+<glyph unicode="&#114;" horiz-adv-x="807" 
+d="M426 0L128 0L128 1109L384 1109L384 958Q457 1065 516 1108 T650 1152Q755 
+1152 853 1089 L789 840Q708 853 640 853 Q572 853 526 820 T453 699T426 335Z" ></glyph>
+<glyph unicode="&#101;" horiz-adv-x="1147" 
+d="M768 341L1066 298Q1012 152 895 76 T602 0Q324 0 190 188 Q85 338 85 
+568 Q85 842 221 997 T567 1152Q801 1152 936 994 T1066 512L384 512Q386 370 
+447 292 T600 213Q662 213 704 243 T768 341ZM768 682Q765 808 711 873 T579 
+938Q496 938 442 870 Q388 800 388 682 Z" ></glyph>
+<glyph unicode="&#32;" horiz-adv-x="552" 
+></glyph>
+<glyph unicode="&#50;" horiz-adv-x="1147" 
+d="M1066 298L1066 0L85 0Q100 148 178 280 T485 631Q670 808 712 870 Q768 
+958 768 1042 Q768 1136 723 1187 T602 1237Q524 1237 479 1188 T426 1024L128 1050Q
+152 1286 282 1390 T608 1493Q822 1493 944 1378 T1066 1090Q1066 993 1031 905 T919 
+720Q868 656 726 535 T548 375T490 298Z" ></glyph>
+<glyph unicode="&#46;" horiz-adv-x="552" 
+d="M128 0L128 298L426 298L426 0L128 0Z" ></glyph>
+<glyph unicode="&#80;" horiz-adv-x="1360" 
+d="M170 0L170 1493L640 1493Q906 1493 987 1470 Q1112 1436 1196 1323 T1280 1029Q
+1280 890 1232 796 T1110 648T959 576Q855 554 658 554 L469 554L469 0L170 
+0ZM469 1237L469 810L628 810Q800 810 857 834 T948 908T981 1025Q981 1107 
+935 1160 T818 1227Q766 1237 609 1237 Z" ></glyph>
+<glyph unicode="&#99;" horiz-adv-x="1147" 
+d="M1066 810L768 768Q755 852 710 895 T593 938Q498 938 441 859 T384 592Q384 
+384 439 299 T589 213Q660 213 704 261 T768 426L1066 384Q1024 194 904 97 T
+584 0Q356 0 220 152 T85 574Q85 848 223 1000 T596 1152Q789 1152 903 
+1067 T1066 810Z" ></glyph>
+<glyph unicode="&#110;" horiz-adv-x="1232" 
+d="M1109 0L810 0L810 584Q810 769 793 823 T738 908T646 938Q577 938 522 
+895 T447 781T426 518L426 0L128 0L128 1109L384 1109L384 953Q526 1152 
+743 1152 Q838 1152 917 1116 T1037 1025T1093 900T1109 700Z" ></glyph>
+<glyph unicode="&#116;" horiz-adv-x="680" 
+d="M640 1109L640 896L426 896L426 431Q426 290 432 267 T457 228T505 213Q544 
+213 618 240 L640 38Q539 0 411 0 Q333 0 270 26 T178 95T137 208Q128 
+260 128 414 L128 896L0 896L0 1109L128 1109L128 1322L426 1493L426 1109L
+640 1109Z" ></glyph>
+<glyph unicode="&#97;" horiz-adv-x="1147" 
+d="M384 810L128 853Q168 1005 267 1078 T560 1152Q737 1152 824 1104 T946 984T981 
+718L981 370Q981 222 999 151 T1066 0L768 0Q757 34 742 101 Q736 132 732 
+142 Q664 70 586 35 T420 0Q264 0 174 95 T85 336Q85 432 124 508 T233 
+624T435 694Q614 734 682 768 L682 794Q682 872 651 905 T530 938Q471 938 
+438 910 T384 810ZM682 554Q640 536 548 511 T427 461Q384 421 384 360 Q384 
+300 418 257 T506 213Q566 213 621 264 Q661 302 674 358 Q682 395 682 498 Z" ></glyph>
+<glyph unicode="&#85;" horiz-adv-x="1487" 
+d="M170 1493L469 1493L469 672Q469 476 480 419 Q498 326 566 269 T754 213Q876 
+213 937 266 T1011 397T1024 654L1024 1493L1322 1493L1322 700Q1322 428 1299 315 T
+1211 126T1041 3T764 -42Q556 -42 450 7 T281 137T199 304Q170 434 170 
+688 Z" ></glyph>
+<glyph unicode="&#112;" horiz-adv-x="1232" 
+d="M128 1109L384 1109L384 953Q434 1033 521 1092 T712 1152Q896 1152 1024 1001 T
+1152 582Q1152 306 1027 153 T724 0Q640 0 571 35 T426 155L426 -426L128 
+-426L128 1109ZM426 595Q426 400 490 306 T647 213Q736 213 794 299 T853 580Q
+853 762 792 850 T642 938Q549 938 487 852 T426 595Z" ></glyph>
+<glyph unicode="&#111;" horiz-adv-x="1232" 
+d="M85 591Q85 736 152 872 T342 1080T618 1152Q852 1152 1002 989 T1152 579Q1152 
+328 1000 164 T619 0Q477 0 348 68 T152 269T85 401ZM384 576Q384 400 451 
+306 T619 213Q718 213 786 306 T853 578Q853 752 786 845 T619 938Q519 938 
+451 845 T384 576Z" ></glyph>
+<glyph unicode="&#68;" horiz-adv-x="1487" 
+d="M170 1493L715 1493Q899 1493 996 1464 Q1126 1426 1218 1327 T1359 1085T1408 732Q
+1408 548 1362 414 Q1307 251 1204 150 Q1127 74 995 31 Q896 0 731 0 L170 
+0L170 1493ZM469 1237L469 256L694 256Q821 256 877 270 Q951 288 999 332 T
+1078 475T1109 746Q1109 918 1078 1010 T993 1153T853 1223Q790 1237 605 1237 Z" ></glyph>
+<glyph unicode="&#83;" horiz-adv-x="1360" 
+d="M85 426L384 469Q409 337 487 275 T698 213Q838 213 910 271 T981 406Q981 
+456 950 491 T842 552Q790 572 602 624 Q362 690 264 782 Q128 912 128 1098 Q
+128 1218 192 1322 T377 1481T669 1536Q948 1536 1089 1408 T1237 1066L938 1066Q920 
+1180 858 1230 T672 1280Q545 1280 473 1225 Q426 1190 426 1130 Q426 1077 470 1038 Q
+526 990 742 932 T1060 818T1221 664T1280 424Q1280 294 1210 180 T1011 12T692 
+-42Q413 -42 264 77 T85 426Z" ></glyph>
+<glyph unicode="&#98;" horiz-adv-x="1232" 
+d="M128 0L128 1493L426 1493L426 1004Q551 1152 722 1152 Q908 1152 1030 1006 T1152 
+587Q1152 305 1024 152 T712 0Q622 0 535 33 T384 156L384 0L128 0ZM426 
+597Q426 419 474 334 Q540 213 650 213 Q734 213 794 299 T853 568Q853 765 
+793 852 T640 938Q548 938 487 854 T426 597Z" ></glyph>
+<glyph unicode="&#121;" horiz-adv-x="1147" 
+d="M32 1109L330 1109L576 281L821 1109L1120 1109L737 38L672 -148Q636 -239 603 
+-286 T528 -363T423 -410T283 -426Q204 -426 128 -410 L128 -200Q188 -213 236 -213 Q
+324 -213 367 -153 T432 0Z" ></glyph>
+<glyph unicode="&#73;" horiz-adv-x="552" 
+d="M128 0L128 1493L426 1493L426 0L128 0Z" ></glyph>
+<glyph unicode="&#115;" horiz-adv-x="1147" 
+d="M42 341L341 384Q359 300 414 256 T567 213Q676 213 731 254 Q768 283 768 
+331 Q768 364 747 386 Q726 406 652 424 Q306 501 213 566 Q85 654 85 814 Q
+85 956 196 1054 T542 1152Q766 1152 874 1076 T1024 853L725 810Q710 872 669 
+905 T550 938Q454 938 412 906 Q384 884 384 848 Q384 817 411 795 Q449 766 
+670 714 T980 585Q1066 507 1066 368 Q1066 217 940 108 T568 0Q344 0 213 
+92 T42 341Z" ></glyph>
+<glyph unicode="&#84;" horiz-adv-x="1275" 
+d="M512 0L512 1237L85 1237L85 1493L1237 1493L1237 1237L810 1237L810 0L512 
+0Z" ></glyph>
+<glyph unicode="&#100;" horiz-adv-x="1232" 
+d="M1109 0L853 0L853 156Q789 65 701 32 T524 0Q343 0 214 153 T85 580Q
+85 860 207 1006 T515 1152Q686 1152 810 1004 L810 1493L1109 1493L1109 0ZM384 
+597Q384 414 426 332 Q488 213 599 213 Q687 213 749 302 T810 568Q810 765 
+750 852 T597 938Q506 938 445 853 T384 597Z" ></glyph>
+<glyph unicode="&#82;" horiz-adv-x="1487" 
+d="M170 0L170 1493L791 1493Q1025 1493 1131 1454 T1301 1314T1365 1084Q1365 920 
+1274 813 T1000 678Q1092 619 1152 549 T1314 300L1493 0L1148 0L941 330Q822 
+510 779 558 T686 622T532 640L469 640L469 0L170 0ZM469 896L688 896Q900 
+896 953 912 T1036 969T1066 1070Q1066 1138 1027 1180 T916 1232Q880 1237 700 1237 L
+469 1237L469 896Z" ></glyph>
+</font>
+</defs>
+</svg>
+</div>
+</div>
+</div>
+<p class="usertext"><span class="c" style="font-weight: bold">Interpretation of Figure 2</span></p>
+<p class="usertext">The rural-urban gap in screening differed by insurance type. The largest gap was among commercially insured patients (70.6&#x0025; rural vs. 84.5&#x0025; urban) and Medicaid patients (63.3&#x0025; vs. 73.8&#x0025;). Screening rates were nearly identical among Medicare patients (75.5&#x0025; vs. 76.9&#x0025;). Because commercially insured rural patients represent the largest rural subgroup (n = 85), outreach targeted to this group may have the greatest impact on the overall rural screening rate.</p>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX31" class="systitleandfootercontainer" style="border-spacing: 1px">
+<p><span class="c systemtitle">Table 3. Crude Logistic Regression: Odds of Being Up to Date on Screening</span> </p>
+</div>
+<div class="proc_title_group">
+<p class="c proctitle">The LOGISTIC Procedure</p>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Response Profile">
+<caption aria-label="Response Profile"></caption>
+<colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">Response Profile</th>
+</tr>
+<tr>
+<th class="r b header" scope="col">Ordered<br/>Value</th>
+<th class="b header" scope="col">Up_To_Date_Screening</th>
+<th class="r b header" scope="col">Total<br/>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="r rowheader" scope="row">1</th>
+<td class="data">No</td>
+<td class="r data">118</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">2</th>
+<td class="data">Yes</td>
+<td class="r data">382</td>
+</tr>
+</tbody>
+</table>
+<div class="proc_note_group">
+<p class="c proctitle">Probability modeled is Up_To_Date_Screening=&apos;Yes&apos;.</p>
+</div>
+</div>
+<div id="IDX32" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Parameter Estimates">
+<caption aria-label="Parameter Estimates"></caption>
+<colgroup><col/><col/></colgroup><colgroup><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="7" scope="colgroup">Analysis of Maximum Likelihood Estimates</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Parameter</th>
+<th class="b header" scope="col"> &#160;</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Estimate</th>
+<th class="r b header" scope="col">Standard<br/>Error</th>
+<th class="r b header" scope="col">Wald<br/>Chi-Square</th>
+<th class="r b header" scope="col">Pr&#160;&gt;&#160;ChiSq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Intercept</th>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="r data">1</td>
+<td class="r data">1.3488</td>
+<td class="r data">0.1361</td>
+<td class="r data">98.2218</td>
+<td class="r data">&lt;.0001</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Rural_Urban</th>
+<th class="rowheader" scope="row">Rural</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.4735</td>
+<td class="r data">0.2165</td>
+<td class="r data">4.7842</td>
+<td class="r data">0.0287</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="IDX33" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Odds Ratios">
+<caption aria-label="Odds Ratios"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="4" scope="colgroup">Odds Ratio Estimates</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Effect</th>
+<th class="r b header" scope="col">Point Estimate</th>
+<th class="c b header" colspan="2" scope="colgroup">95% Wald<br/>Confidence Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Rural_Urban Rural vs Urban</th>
+<td class="r data">0.623</td>
+<td class="r data">0.408</td>
+<td class="r data">0.952</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="usertext"><span class="c" style="font-weight: bold">Interpretation of Crude Model</span></p>
+<p class="usertext">Without adjustment, rural patients had 38&#x0025; lower odds of being up to date on breast cancer screening than urban patients (OR = 0.62, 95&#x0025; CI 0.41-0.95, p = 0.029). Because the confidence interval does not include 1, this association is statistically significant.</p>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<hr class="pagebreak"/>
+<div id="IDX34" class="systitleandfootercontainer" style="border-spacing: 1px">
+<p><span class="c systemtitle">Table 4. Adjusted Logistic Regression: Odds of Being Up to Date on Screening</span> </p>
+</div>
+<div class="proc_title_group">
+<p class="c proctitle">The LOGISTIC Procedure</p>
+</div>
+<div style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Response Profile">
+<caption aria-label="Response Profile"></caption>
+<colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="3" scope="colgroup">Response Profile</th>
+</tr>
+<tr>
+<th class="r b header" scope="col">Ordered<br/>Value</th>
+<th class="b header" scope="col">Up_To_Date_Screening</th>
+<th class="r b header" scope="col">Total<br/>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="r rowheader" scope="row">1</th>
+<td class="data">No</td>
+<td class="r data">118</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">2</th>
+<td class="data">Yes</td>
+<td class="r data">382</td>
+</tr>
+</tbody>
+</table>
+<div class="proc_note_group">
+<p class="c proctitle">Probability modeled is Up_To_Date_Screening=&apos;Yes&apos;.</p>
+</div>
+</div>
+<div id="IDX35" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Parameter Estimates">
+<caption aria-label="Parameter Estimates"></caption>
+<colgroup><col/><col/></colgroup><colgroup><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="7" scope="colgroup">Analysis of Maximum Likelihood Estimates</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Parameter</th>
+<th class="b header" scope="col"> &#160;</th>
+<th class="r b header" scope="col">DF</th>
+<th class="r b header" scope="col">Estimate</th>
+<th class="r b header" scope="col">Standard<br/>Error</th>
+<th class="r b header" scope="col">Wald<br/>Chi-Square</th>
+<th class="r b header" scope="col">Pr&#160;&gt;&#160;ChiSq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Intercept</th>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="r data">1</td>
+<td class="r data">1.7034</td>
+<td class="r data">0.6310</td>
+<td class="r data">7.2862</td>
+<td class="r data">0.0069</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Rural_Urban</th>
+<th class="rowheader" scope="row">Rural</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.5211</td>
+<td class="r data">0.2212</td>
+<td class="r data">5.5487</td>
+<td class="r data">0.0185</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Age</th>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.00511</td>
+<td class="r data">0.0105</td>
+<td class="r data">0.2394</td>
+<td class="r data">0.6247</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Insurance</th>
+<th class="rowheader" scope="row">Medicaid</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.5520</td>
+<td class="r data">0.2842</td>
+<td class="r data">3.7725</td>
+<td class="r data">0.0521</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Insurance</th>
+<th class="rowheader" scope="row">Medicare</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.1620</td>
+<td class="r data">0.2594</td>
+<td class="r data">0.3897</td>
+<td class="r data">0.5325</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Insurance</th>
+<th class="rowheader" scope="row">Uninsured</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.7269</td>
+<td class="r data">0.4757</td>
+<td class="r data">2.3346</td>
+<td class="r data">0.1265</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Annual_Wellness_Visi</th>
+<th class="rowheader" scope="row">Yes</th>
+<td class="r data">1</td>
+<td class="r data">0.4442</td>
+<td class="r data">0.2256</td>
+<td class="r data">3.8765</td>
+<td class="r data">0.0490</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">No_Show_History</th>
+<th class="rowheader" scope="row">1 missed appointment</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.1355</td>
+<td class="r data">0.2759</td>
+<td class="r data">0.2414</td>
+<td class="r data">0.6232</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">No_Show_History</th>
+<th class="rowheader" scope="row">2 missed appointments</th>
+<td class="r data">1</td>
+<td class="r data" style="white-space: nowrap">-0.6584</td>
+<td class="r data">0.2831</td>
+<td class="r data">5.4096</td>
+<td class="r data">0.0200</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="IDX36" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Odds Ratios">
+<caption aria-label="Odds Ratios"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="4" scope="colgroup">Odds Ratio Estimates</th>
+</tr>
+<tr>
+<th class="b header" scope="col">Effect</th>
+<th class="r b header" scope="col">Point Estimate</th>
+<th class="c b header" colspan="2" scope="colgroup">95% Wald<br/>Confidence Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Rural_Urban          Rural vs Urban</th>
+<td class="r data">0.594</td>
+<td class="r data">0.385</td>
+<td class="r data">0.916</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Age</th>
+<td class="r data">0.995</td>
+<td class="r data">0.975</td>
+<td class="r data">1.015</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Insurance            Medicaid  vs Commercial</th>
+<td class="r data">0.576</td>
+<td class="r data">0.330</td>
+<td class="r data">1.005</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Insurance            Medicare  vs Commercial</th>
+<td class="r data">0.850</td>
+<td class="r data">0.511</td>
+<td class="r data">1.414</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Insurance            Uninsured vs Commercial</th>
+<td class="r data">0.483</td>
+<td class="r data">0.190</td>
+<td class="r data">1.228</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Annual_Wellness_Visi Yes vs No</th>
+<td class="r data">1.559</td>
+<td class="r data">1.002</td>
+<td class="r data">2.427</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">No_Show_History      1 missed appointment  vs None</th>
+<td class="r data">0.873</td>
+<td class="r data">0.508</td>
+<td class="r data">1.500</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">No_Show_History      2 missed appointments vs None</th>
+<td class="r data">0.518</td>
+<td class="r data">0.297</td>
+<td class="r data">0.902</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="IDX37" style="padding-bottom: 8px; padding-top: 1px">
+<table class="table" style="border-spacing: 0" aria-label="Association Statistics">
+<caption aria-label="Association Statistics"></caption>
+<colgroup><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="4" scope="colgroup">Association of Predicted Probabilities and Observed Responses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Percent Concordant</th>
+<td class="r data">63.1</td>
+<th class="rowheader" scope="row">Somers&apos; D</th>
+<td class="r data">0.264</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Percent Discordant</th>
+<td class="r data">36.8</td>
+<th class="rowheader" scope="row">Gamma</th>
+<td class="r data">0.264</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Percent Tied</th>
+<td class="r data">0.1</td>
+<th class="rowheader" scope="row">Tau-a</th>
+<td class="r data">0.095</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Pairs</th>
+<td class="r data">45076</td>
+<th class="rowheader" scope="row">c</th>
+<td class="r data">0.632</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="usertext"><span class="c" style="font-weight: bold">Interpretation of Adjusted Model</span></p>
+<p class="usertext">After adjusting for age, insurance type, annual wellness visit completion, and no-show history, rural residence remained significantly associated with lower odds of being up to date on screening (adjusted OR = 0.59, 95&#x0025; CI 0.39-0.92, p = 0.019). Patients who completed an annual wellness visit had higher odds of being up to date (OR = 1.56, 95&#x0025; CI 1.00-2.43), and patients with two missed appointments in the prior year had lower odds (OR = 0.52, 95&#x0025; CI 0.30-0.90). Medicaid coverage showed a borderline association with lower odds (OR = 0.58, 95&#x0025; CI 0.33-1.01). Age was not associated with screening status.</p>
+<p class="usertext"><span class="c" style="font-weight: bold">Crude vs. Adjusted Comparison</span></p>
+<p class="usertext">The odds ratio for rural residence changed by less than 5&#x0025; after adjustment (crude OR = 0.62; adjusted OR = 0.59), well below the 10&#x0025; threshold commonly used to identify confounding. This indicates that the rural-urban screening gap is not explained by differences in age, insurance, wellness visit completion, or appointment adherence, which is consistent with Table 1 showing that rural and urban patients were similar on these characteristics. These results support the hypothesis.</p>
+<p class="usertext"><span class="c" style="font-size: 14pt; font-weight: bold">EHR Data Validity Assessment</span></p>
+<p class="usertext">[Placeholder - Part 3 text to be added]</p>
+<p class="usertext"><span class="c" style="font-size: 14pt; font-weight: bold">Executive Recommendation</span></p>
+<p class="usertext">[Placeholder - Part 4 text to be added]</p>
+<p class="usertext"><span class="c" style="font-size: 14pt; font-weight: bold">AI Evaluation</span></p>
+<p class="usertext">[Placeholder - Part 5 text to be added]</p>
+</body>
+</html>
