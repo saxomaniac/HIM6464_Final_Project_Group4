@@ -1,15 +1,15 @@
-# HIM 6464C Final Project – Group [X]
+# HIM 6464C Final Project – Group [4]
 ## Evidence-Based Quality Improvement Analytics: Breast Cancer Screening in Rural and Urban Populations
 
 ### Team Members
-Daniel McFarland
-Amadin Izevbigie
-Jamal Baptista
+# Daniel McFarland
+# Amadin Izevbigie
+# Jamal Baptista
 
 ### Research Question
-Among patients aged 40–74 receiving primary care in our health system, are rural patients less likely than urban patients to be up to date on breast cancer screening, after adjusting for age, insurance type, annual wellness visit completion, and no-show history?
+Among patients aged 40–74 receiving primary care in our health system, is rural residence associated with lower odds of being up to date on breast cancer screening compared with urban residence, after adjusting for age, insurance type, annual wellness visit completion, and no-show history?
 
-**Hypothesis:** Rural patients will have lower odds of being up to date on breast cancer screening than urban patients, even after adjustment for these covariates.
+**Hypothesis:** Rural residence will be associated with lower odds of being up to date on breast cancer screening compared with urban residence, independent of age, insurance type, annual wellness visit completion, and no-show history.
 
 ### Project Description
 Our team is working as health analytics consultants for a regional health system that serves both urban and rural communities. Breast cancer screening rates are below organizational targets, and leadership has raised concerns about how reliable EHR-derived quality measures are.
