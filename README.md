@@ -1,1 +1,6 @@
-# HIM6464_Final_Project_Group4
+Replace the template text with your group's information.
+Include:
+• Team members
+• Research question
+• Brief project description
+• Repository structure
