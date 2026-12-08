@@ -315,14 +315,3 @@ ods text = "[Placeholder - Part 5 text to be added]";
 /*************************************************************************/
 
 ods html5 (id=report) close;
-
-%LET _CLIENTTASKLABEL=;
-%LET _CLIENTPROCESSFLOWNAME=;
-%LET _CLIENTPROJECTPATH=;
-%LET _CLIENTPROJECTPATHHOST=;
-%LET _CLIENTPROJECTNAME=;
-%LET _SASPROGRAMFILE=;
-%LET _SASPROGRAMFILEHOST=;
-
-;*';*";*/;quit;run;
-ODS _ALL_ CLOSE;
