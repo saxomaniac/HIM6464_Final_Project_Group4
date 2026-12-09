@@ -1,1 +1,111 @@
+Final Project Data Dictionary
 
+Variable Name: Patient_ID
+Description: Unique patient identifier
+Type: Numeric
+Values/Coding: 1-500
+
+Variable Name: Age
+Description: Patient age in years
+Type: Numeric
+Values/Coding: 40-74
+
+Variable Name: Race_Ethnicity
+Description: Self-reported race/ethnicity
+Type: Character
+Values/Coding: White, Black, Hispanic, Asian, Other
+
+Variable Name: Insurance
+Description: Primary insurance coverage
+Type: Character
+Values/Coding: Commercial, Medicare, Medicaid, Uninsured
+
+Variable Name: Rural_Urban
+Description: Patient residence classification
+Type: Character
+Values/Coding: Rural, Urban
+
+Variable Name: Clinic_ID
+Description: Primary care clinic
+Type: Character
+Values/Coding: A-H
+
+Variable Name: Annual_Wellness_Visit
+Description: Annual wellness visit completed during measurement period
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: No_Show_History
+Description: Missed appointments in previous year
+Type: Character
+Values/Coding: 0, 1, 2
+
+Variable Name: PCP_Assigned
+Description: Assigned primary care provider
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Reminder_Sent
+Description: Screening reminder sent
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Up_To_Date_Screening
+Description: Current with recommended breast cancer screening
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Missed_Screening_Opportunity
+Description: Missed opportunity for screening
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Prior_Imaging_Outside_System
+Description: Prior breast imaging completed outside health system
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Prior_Imaging_Available
+Description: External imaging available to clinicians
+Type: Character
+Values/Coding: Yes, No, N/A
+
+Variable Name: HIE_Connected
+Description: Outside data potentially available through Health Information Exchange
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Imaging_Record_Complete
+Description: Breast imaging record appears complete
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: EHR_Data_Validated
+Description: EHR record validated by organization
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Callback_Required
+Description: Patient recalled for additional evaluation after screening
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Additional_Imaging
+Description: Additional breast imaging completed
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Biopsy_Recommended
+Description: Biopsy recommended following workup
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Follow_Up_Completed
+Description: Recommended follow-up completed
+Type: Character
+Values/Coding: Yes, No
+
+Variable Name: Potential_Data_Quality_Issue
+Description: Potential EHR data completeness concern identified
+Type: Character
+Values/Coding: Yes, No
