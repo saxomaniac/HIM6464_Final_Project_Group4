@@ -7,7 +7,7 @@
 # Jamal Baptista
 
 ### Research Question
-Among patients aged 40–74 receiving primary care in our health system, are rural patients associated with lower odds of being up to date on breast cancer screening in comparison to urban patients, after adjusting for age, insurance type, annual wellness visit completion, and no-show history?
+Among patients aged 40–74 receiving primary care in our health system, are rural patients associated with lower odds of being up to date on breast cancer screening in comparison to urban patients, after adjusting for age, insurance type, annual wellness visit completion, and no-show history? Understanding these differences may help the healthcare system identify areas for improvement and develop strategies to increase screening participation.
 
 **Hypothesis:** Rural residence will be associated with lower odds of being up to date on breast cancer screening compared with urban residence, independent of age, insurance type, annual wellness visit completion, and no-show history.
 
