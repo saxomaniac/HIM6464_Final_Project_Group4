@@ -1,1 +1,706 @@
 
+1                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+1          ;*';*";*/;quit;run;
+2          OPTIONS PAGENO=MIN;
+3          %LET _CLIENTTASKLABEL='Program';
+4          %LET _CLIENTPROCESSFLOWNAME='Process Flow';
+5          %LET _CLIENTPROJECTPATH='';
+6          %LET _CLIENTPROJECTPATHHOST='';
+7          %LET _CLIENTPROJECTNAME='';
+8          %LET _SASPROGRAMFILE='';
+9          %LET _SASPROGRAMFILEHOST='';
+10         
+11         ODS _ALL_ CLOSE;
+12         OPTIONS DEV=SVG;
+13         GOPTIONS XPIXELS=0 YPIXELS=0;
+14         %macro HTML5AccessibleGraphSupported;
+15             %if %_SAS_VERCOMP_FV(9,4,4, 0,0,0) >= 0 %then ACCESSIBLE_GRAPH;
+16         %mend;
+17         FILENAME EGHTML TEMP;
+18         ODS HTML5(ID=EGHTML) FILE=EGHTML
+19             OPTIONS(BITMAP_MODE='INLINE')
+20             %HTML5AccessibleGraphSupported
+21             ENCODING='utf-8'
+22             STYLE=HtmlBlue
+23             NOGTITLE
+24             NOGFOOTNOTE
+25             GPATH=&sasworklocation
+26         ;
+NOTE: Writing HTML5(EGHTML) Body file: EGHTML
+27         
+28         /*************************************************************************/
+29         /* HIM 6464C Final Project                                               */
+30         /* Evidence-Based Quality Improvement Analytics Project                  */
+31         /*************************************************************************/
+32         
+33         /* Name(s):
+34         Daniel McFarland
+35         Jamal Baptista
+36         Amadin Izevbigie*/
+37         /* Group 4: */
+38         /* GitHub URL: https://github.com/saxomaniac/HIM6464_Final_Project_Group4*/
+39         /* Research Question: Among patients aged 40-74 receiving primary care
+40         in our health system, is rural residence associated with
+41         lower odds of being up to date on breast cancer screening
+42         compared with urban residence, after adjusting for
+43         age, insurance type, annual wellness visit completion,
+44         and no-show history?*/
+45         
+46         /*************************************************************************/
+47         /* LIBNAME STATEMENT                                                     */
+48         /*************************************************************************/
+49         
+50         libname final "K:\";
+NOTE: Libref FINAL refers to the same physical library as TMP00001.
+NOTE: Libref FINAL was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: K:\
+51         proc contents data=final.bc; run;
+
+NOTE: PROCEDURE CONTENTS used (Total process time):
+2                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+      real time           0.05 seconds
+      cpu time            0.04 seconds
+      
+
+52         
+53         /*************************************************************************/
+54         /* ODS HTML SETUP                                                       */
+55         /*************************************************************************/
+56         
+57         ods graphics on;
+58         ods html5 (id=report) path="K:\"
+59                   file="Final_Project.html"
+60                   style=htmlblue
+61                   options(bitmap_mode='inline');
+NOTE: Writing HTML5(REPORT) Body file: Final_Project.html
+62         ods escapechar='^';
+63         title;
+64         footnote;
+65         
+66         /*************************************************************************/
+67         /* REPORT TITLE BLOCK                                                    */
+68         /*************************************************************************/
+69         
+70         ods text = "^{style [fontweight=bold fontsize=16pt]Breast Cancer Screening Among Rural and Urban Patients}";
+71         ods text = "^{style [fontweight=bold]HIM 6464C Final Project: Evidence-Based Quality Improvement Analytics}";
+72         ods text = "Group 4: Daniel McFarland, Jamal Baptista, Amadin Izevbigie";
+73         ods text = "GitHub Repository: https://github.com/saxomaniac/HIM6464_Final_Project_Group4";
+74         
+75         /*************************************************************************/
+76         /* PART 1: RESEARCH QUESTION                                         */
+77         /*************************************************************************/
+78         
+79         ods text = "^{style [fontweight=bold fontsize=14pt]Research Question}";
+80         ods text = "Among patients aged 40-74 receiving primary care in our health system,
+81         is rural residence associated with lower odds of being up to date on breast cancer
+82         screening compared with urban residence, after adjusting for age, insurance type,
+83         annual wellness visit completion, and no-show history?";
+84         
+85         ods text = "^{style [fontweight=bold]Hypothesis}";
+86         ods text = "Rural residence will be associated with lower odds of being up to date on
+87         breast cancer screening compared with urban residence, independent of age, insurance
+88         type, annual wellness visit completion, and no-show history.";
+89         /*************************************************************************/
+90         /* PART 2: ANALYSIS - DATA MANAGEMENT                                    */
+91         /*************************************************************************/
+92         
+93         /* ---- Formats ---- */
+94         proc format;
+95           value agegrp  1 = '40-49'
+96                         2 = '50-64'
+97                         3 = '65-74';
+NOTE: Format AGEGRP is already on the library WORK.FORMATS.
+NOTE: Format AGEGRP has been output.
+98           value noshow  0 = 'None'
+99                         1 = '1 missed appointment'
+100                        2 = '2 missed appointments';
+NOTE: Format NOSHOW is already on the library WORK.FORMATS.
+NOTE: Format NOSHOW has been output.
+3                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+101          value screen  1 = 'Up to date'
+102                        0 = 'Not up to date';
+NOTE: Format SCREEN is already on the library WORK.FORMATS.
+NOTE: Format SCREEN has been output.
+103        run;
+
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104        
+105        /* ---- Working dataset with recodes, formats, and labels ---- */
+106        data bc_clean;
+107          set final.bc;
+108        
+109          /* Age groups for descriptive table (age stays continuous in models) */
+110          if 40 <= Age <= 49 then Age_Group = 1;
+111          else if 50 <= Age <= 64 then Age_Group = 2;
+112          else if 65 <= Age <= 74 then Age_Group = 3;
+113        
+114          /* Numeric outcome (1 = up to date) for graphs */
+115          if Up_To_Date_Screening = 'Yes' then Screened = 1;
+116          else if Up_To_Date_Screening = 'No' then Screened = 0;
+117        
+118          format Age_Group agegrp. No_Show_History noshow. Screened screen.;
+119        
+120          label Patient_ID                   = 'Patient ID'
+121                Age                          = 'Age (years)'
+122                Age_Group                    = 'Age Group'
+123                Race_Ethnicity               = 'Race/Ethnicity'
+124                Insurance                    = 'Insurance Type'
+125                Rural_Urban                  = 'Residence'
+126                Clinic_ID                    = 'Primary Care Clinic'
+127                Annual_Wellness_Visit        = 'Annual Wellness Visit'
+128                No_Show_History              = 'No-Show History (Prior Year)'
+129                PCP_Assigned                 = 'PCP Assigned'
+130                Reminder_Sent                = 'Screening Reminder Sent'
+131                Up_To_Date_Screening         = 'Up to Date on Screening'
+132                Screened                     = 'Screening Status'
+133                Prior_Imaging_Outside_System = 'Prior Imaging Outside System'
+134                Prior_Imaging_Available      = 'Outside Imaging Available'
+135                HIE_Connected                = 'HIE Connected'
+136                Imaging_Record_Complete      = 'Imaging Record Complete'
+137                Callback_Required            = 'Callback Required';
+138        run;
+
+NOTE: There were 500 observations read from the data set FINAL.BC.
+NOTE: The data set WORK.BC_CLEAN has 500 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+139        
+140        /* ---- Recode check (shown in EG only, kept out of the HTML report) ---- */
+141        ods html5 (id=report) exclude all;
+142        proc freq data=bc_clean;
+4                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+143          tables Age_Group*Age Screened*Up_To_Date_Screening / list missing nopercent nocum;
+144          format Age_Group Screened;   /* show raw codes to verify recodes */
+145        run;
+
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.04 seconds
+      
+
+146        ods html5 (id=report) exclude none;
+147        
+148        /* ---- Methods text ---- */
+149        ods text = "^{style [fontweight=bold fontsize=14pt]Methods}";
+150        ods text = "^{style [fontweight=bold]Data Preparation}";
+151        ods text = "The analytic dataset included 500 primary care patients aged 40-74 years,
+152        consistent with the current USPSTF breast cancer screening age range; therefore,
+153        no exclusions were required. A working copy of the dataset was created so the
+154        original data remained unchanged. Age was grouped into three categories
+155        (40-49, 50-64, 65-74) for descriptive purposes and retained as a continuous
+156        variable in regression models. No-show history was treated as a categorical
+157        variable (none, 1, or 2 missed appointments). A numeric indicator of screening
+158        status (1 = up to date, 0 = not up to date) was created for graphing.
+159        Formats and descriptive labels were applied to all analysis variables.";
+160        
+161        ods text = "^{style [fontweight=bold]Data Quality}";
+162        ods text = "All variables were checked for missing values and out-of-range values.
+163        No missing values were identified, and all values fell within the ranges
+164        specified in the data dictionary.";
+165        
+166        /* ---- Data quality check (shown in report) ---- */
+167        title1 "Data Quality Check: Continuous Variables";
+168        proc means data=bc_clean n nmiss min max mean maxdec=1;
+169          var Age;
+170        run;
+
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+      
+
+171        
+172        title1 "Data Quality Check: Categorical Variables";
+173        proc freq data=bc_clean;
+174          tables Race_Ethnicity Insurance Rural_Urban Annual_Wellness_Visit
+175                 No_Show_History Up_To_Date_Screening / missing nocum;
+176        run;
+
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.04 seconds
+      
+
+177        /*************************************************************************/
+178        /* TABLE 1: DESCRIPTIVE ANALYSIS                                        */
+179        /*************************************************************************/
+5                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+180        
+181        ods text = "^{style [fontweight=bold fontsize=14pt]Results}";
+182        
+183        title1 "Table 1. Study Population Characteristics by Residence";
+184        
+185        /* Categorical characteristics: column % within rural and urban, chi-square tests */
+186        ods select CrossTabFreqs ChiSq;
+187        proc freq data=bc_clean;
+188          tables (Age_Group Race_Ethnicity Insurance Annual_Wellness_Visit
+189                  No_Show_History PCP_Assigned Reminder_Sent
+190                  HIE_Connected Imaging_Record_Complete) * Rural_Urban
+191                 / chisq norow nopercent;
+192        run;
+
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.25 seconds
+      
+
+193        
+194        /* Age as a continuous variable: means by residence, t-test */
+195        title1 "Table 1 (continued). Mean Age by Residence";
+196        ods select Statistics TTests;
+197        proc ttest data=bc_clean;
+198          class Rural_Urban;
+199          var Age;
+200        run;
+
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.04 seconds
+      
+
+201        
+202        ods text = "^{style [fontweight=bold]Interpretation of Table 1}";
+203        ods text = "Of the 500 patients, 170 (34.0^{unicode 0025}) lived in rural areas and 330 (66.0^{unicode 0025})
+204        lived in urban areas. Rural and urban patients were similar in age (mean 57.1 vs.
+205        58.2 years, p = 0.26), race/ethnicity, insurance type, annual wellness visit
+206        completion, no-show history, PCP assignment, and receipt of screening reminders
+207        (all p > 0.05). However, rural patients were substantially less likely to be
+208        connected to the health information exchange (56.5^{unicode 0025} vs. 82.4^{unicode 0025}, p < 0.001) and
+209        more likely to have an incomplete breast imaging record (17.1^{unicode 0025} vs. 7.9^{unicode 0025},
+210        p = 0.002). These differences suggest that screening documentation may be less
+211        complete for rural patients, which is addressed in the EHR Data Validity
+212        Assessment.";
+213        
+214        /*************************************************************************/
+215        /* TABLE 2: SCREENING STATUS BY RESIDENCE (RESEARCH QUESTION)            */
+216        /*************************************************************************/
+217        
+218        title1 "Table 2. Breast Cancer Screening Status by Residence";
+219        ods select CrossTabFreqs ChiSq;
+220        proc freq data=bc_clean;
+221          tables Rural_Urban * Up_To_Date_Screening / chisq nocol nopercent;
+222        run;
+
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+6                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.04 seconds
+      
+
+223        
+224        ods text = "^{style [fontweight=bold]Interpretation of Table 2}";
+225        ods text = "Overall, 76.4^{unicode 0025} of patients were up to date on breast cancer screening.
+226        Rural patients were less likely to be up to date than urban patients (70.6^{unicode 0025} vs.
+227        79.4^{unicode 0025}), an absolute difference of 8.8 percentage points. This difference was
+228        statistically significant (chi-square = 4.83, p = 0.028).";
+229        title;
+230        
+231        /*************************************************************************/
+232        /* GRAPH 1                                                              */
+233        /*************************************************************************/
+234        
+235        title1 "Figure 1. Percentage of Patients Up to Date on Breast Cancer Screening by Residence";
+236        proc sgplot data=bc_clean;
+237          vbar Rural_Urban / response=Screened stat=mean datalabel
+238                             fillattrs=(color=cx4A7EBB) barwidth=0.5;
+239          refline 0.764 / axis=y lineattrs=(pattern=dash color=gray)
+240                          label="Overall (76.4%)" labelloc=inside;
+241          xaxis label="Residence";
+242          yaxis label="Percent Up to Date" values=(0 to 1 by 0.2) grid;
+243          format Screened percent8.1;
+244        run;
+
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.25 seconds
+      
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+
+245        
+246        ods text = "^{style [fontweight=bold]Interpretation of Figure 1}";
+247        ods text = "Figure 1 shows that 70.6^{unicode 0025} of rural patients were up to date on breast
+248        cancer screening compared with 79.4^{unicode 0025} of urban patients. Rural patients fell below
+249        the overall screening rate of 76.4^{unicode 0025} (dashed line), while urban patients were above it.";
+250        
+251        /*************************************************************************/
+252        /* GRAPH 2                                                              */
+253        /*************************************************************************/
+254        
+255        title1 "Figure 2. Percentage Up to Date on Screening by Insurance Type and Residence";
+256        footnote1 j=left h=8pt "Note: Only 6 rural and 17 urban patients were uninsured; percentages for this group are
+256      ! unstable.";
+257        proc sgplot data=bc_clean;
+258          vbar Insurance / response=Screened stat=mean group=Rural_Urban
+259                           groupdisplay=cluster datalabel;
+260          xaxis label="Insurance Type";
+261          yaxis label="Percent Up to Date" values=(0 to 1 by 0.2) grid;
+262          keylegend / title="Residence";
+263          format Screened percent8.1;
+264        run;
+
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.32 seconds
+7                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+      cpu time            0.13 seconds
+      
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+
+265        footnote;
+266        
+267        ods text = "^{style [fontweight=bold]Interpretation of Figure 2}";
+268        ods text = "The rural-urban gap in screening differed by insurance type. The largest
+269        gap was among commercially insured patients (70.6^{unicode 0025} rural vs. 84.5^{unicode 0025} urban) and
+270        Medicaid patients (63.3^{unicode 0025} vs. 73.8^{unicode 0025}). Screening rates were nearly identical among
+271        Medicare patients (75.5^{unicode 0025} vs. 76.9^{unicode 0025}). Because commercially insured rural patients
+272        represent the largest rural subgroup (n = 85), outreach targeted to this group
+273        may have the greatest impact on the overall rural screening rate.";
+274        title;
+275        /*************************************************************************/
+276        /* CRUDE LOGISTIC REGRESSION                                            */
+277        /*************************************************************************/
+278        
+279        title1 "Table 3. Crude Logistic Regression: Odds of Being Up to Date on Screening";
+280        ods select ResponseProfile ParameterEstimates OddsRatios;
+281        proc logistic data=bc_clean;
+282          class Rural_Urban(ref='Urban') / param=ref;
+283          model Up_To_Date_Screening(event='Yes') = Rural_Urban;
+284        run;
+
+NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+285        
+286        ods text = "^{style [fontweight=bold]Interpretation of Crude Model}";
+287        ods text = "Without adjustment, rural patients had 38^{unicode 0025} lower odds of being up to date
+288        on breast cancer screening than urban patients (OR = 0.62, 95^{unicode 0025} CI 0.41-0.95,
+289        p = 0.029). Because the confidence interval does not include 1, this association
+290        is statistically significant.";
+291        
+292        /*************************************************************************/
+293        /* ADJUSTED LOGISTIC REGRESSION                                         */
+294        /*************************************************************************/
+295        
+296        title1 "Table 4. Adjusted Logistic Regression: Odds of Being Up to Date on Screening";
+297        ods select ResponseProfile ParameterEstimates OddsRatios Association;
+298        proc logistic data=bc_clean;
+299          class Rural_Urban(ref='Urban')
+300                Insurance(ref='Commercial')
+301                Annual_Wellness_Visit(ref='No')
+302                No_Show_History(ref='None') / param=ref;
+303          model Up_To_Date_Screening(event='Yes') = Rural_Urban Age Insurance
+304                Annual_Wellness_Visit No_Show_History;
+305        run;
+
+NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 500 observations read from the data set WORK.BC_CLEAN.
+8                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.07 seconds
+      
+
+306        title;
+307        
+308        ods text = "^{style [fontweight=bold]Interpretation of Adjusted Model}";
+309        ods text = "After adjusting for age, insurance type, annual wellness visit completion,
+310        and no-show history, rural residence remained significantly associated with lower
+311        odds of being up to date on screening (adjusted OR = 0.59, 95^{unicode 0025} CI 0.39-0.92,
+312        p = 0.019). Patients who completed an annual wellness visit had higher odds of
+313        being up to date (OR = 1.56, 95^{unicode 0025} CI 1.00-2.43), and patients with two missed
+314        appointments in the prior year had lower odds (OR = 0.52, 95^{unicode 0025} CI 0.30-0.90).
+315        Medicaid coverage showed a borderline association with lower odds (OR = 0.58,
+316        95^{unicode 0025} CI 0.33-1.01). Age was not associated with screening status.";
+317        
+318        ods text = "^{style [fontweight=bold]Crude vs. Adjusted Comparison}";
+319        ods text = "The odds ratio for rural residence changed by less than 5^{unicode 0025} after
+320        adjustment (crude OR = 0.62; adjusted OR = 0.59), well below the 10^{unicode 0025} threshold
+321        commonly used to identify confounding. This indicates that the rural-urban
+322        screening gap is not explained by differences in age, insurance, wellness visit
+323        completion, or appointment adherence, which is consistent with Table 1 showing
+324        that rural and urban patients were similar on these characteristics. These
+325        results support the hypothesis.";
+326        
+327        
+328        /*************************************************************************/
+329        /* PART 3: EHR DATA VALIDITY                                             */
+330        /*************************************************************************/
+331        
+332        ods text = "^{style [fontweight=bold fontsize=14pt]EHR Data Validity Assessment}";
+333        
+334        ods text = "The EHR data are helpful for tracking breast cancer screening performance, but the
+335        reports' accuracy is dependent on the credibility and completeness of the data. The
+336        dataset has various variables that are expected to be precise when captured due to
+337        the frequent recordings during the patient registration and clinical encounters,
+338        that includes insurance coverage, age, annual health visit, clinic assignment, and
+339        primary care provider assignment. Although, the variables that relate to the
+340        services provided beyond the facility might not be as reliable. The information
+341        regarding previous imaging that were completed outside the health system, external
+342        imaging records availability, completeness of imaging records, and potential
+343        problems with data quality may be documented poorly or inconsistent due to relying
+344        on effective data exchange, patient reporting, and the physician documentation.
+345        Additionally, the dataset excludes critical factors such as breast density, genetic
+346        risk factors, transportation problems, socioeconomic barriers, prior mammograms, and
+347        screenings findings associated with breast cancer screening. These gaps prevent the
+348        facility's ability to assess the compliance of screening and patient outcomes
+349        impacted by the variables.";
+350        
+351        ods text = "Potential biases from missing outside healthcare visits and inconsistent follow ups
+352        could have a major impact on validating the findings. The patients who get
+353        mammograms outside the healthcare system may be misclassified as overdue to screen
+354        of the records aren't available in the EHR, which causes the screening rates appear
+355        less than they are. Prior mammograms that were missing could raise callback rates
+356        because the radiologists may not have previous images for comparison. This can
+357        result to excess additional imaging, an increase of healthcare expenses, and patient
+358        issues. Also, the records missing and incomplete reporting might cause delays when
+9                                                          The SAS System                          18:15 Wednesday, December 9, 2026
+
+359        detecting and managing abnormal results, risking patient safety. These concerns are
+360        similar with the Harvard case study mentioned in this project, where an EHR
+361        reporting error caused the delay of both communication and the abnormal findings
+362        follow up, that resulted in patient harm. Quality measurement and clinical
+363        decision-making might be impacted due to missing or inaccurate data, the findings
+364        should be carefully assessed. The data validation improvements, interoperability,
+365        and access to outside imaging records would increase the accuracy of the facility's
+366        quality reports and patient safety.";
+367        
+368        /*************************************************************************/
+369        /* PART 4: EXECUTIVE RECOMMENDATION                                      */
+370        /*************************************************************************/
+371        
+372        ods text = "^{style [fontweight=bold fontsize=14pt]Executive Recommendation}";
+373        
+374        ods text = "^{style [fontweight=bold]1. Summary of Findings}";
+375        
+376        ods text = "Breast cancer screening is an important part of preventive healthcare because early
+377        detection can improve treatment outcomes. However, our healthcare system continues
+378        to report screening rates below its organizational targets, with differences across
+379        patient populations and clinic locations. Our consulting team was asked to examine
+380        these differences, identify potential disparities between rural and urban patients,
+381        and evaluate the reliability of electronic health record (EHR) data.";
+382        
+383        ods text = "Sprague et al. (2021) discuss several challenges affecting breast cancer care in
+384        rural communities, including limited healthcare resources, fewer providers, and
+385        longer travel distances. These barriers can make it difficult for patients to
+386        receive timely screenings and follow-up care. The Harvard EHR case study also raises
+387        concerns about patient safety. In that case, an automated reporting error prevented
+388        abnormal imaging findings from being properly communicated, contributing to a
+389        delayed breast cancer diagnosis and a lawsuit. This demonstrates why healthcare
+390        organizations must ensure that EHR systems accurately communicate important clinical
+391        information.";
+392        
+393        ods text = "Our research question examines whether rural patients ages 40-74 are less likely
+394        than urban patients to be up to date on breast cancer screening after adjusting for
+395        age, insurance type, annual wellness visit completion, and no-show history.";
+396        
+397        ods text = "Our team analyzed EHR data from 500 primary care patients using descriptive
+398        statistics and logistic regression.";
+399        
+400        ods text = "Overall, 76.4^{unicode 0025} of patients were up to date on breast cancer screening.
+401        Rural patients had a lower screening rate than urban patients (70.6^{unicode 0025}
+402        vs. 79.4^{unicode 0025}). After adjusting for age, insurance type, annual wellness
+403        visit completion, and no-show history, rural patients had 41^{unicode 0025} lower
+404        odds of being up to date than urban patients (adjusted OR = 0.59, 95^{unicode 0025}
+405        CI 0.39-0.92, p = 0.019), a statistically significant difference. Patients who
+406        completed an annual wellness visit were more likely to be up to date, while patients
+407        with two missed appointments in the prior year were less likely to be up to date.";
+408        
+409        ods text = "One limitation is that mammograms completed outside the healthcare system may not
+410        appear in the EHR. Patients could therefore be incorrectly identified as overdue.
+411        Missing records, documentation errors, and inconsistent reporting between clinics
+412        may also affect the results. Leadership should consider these limitations when
+413        interpreting screening rates and deciding where improvements are needed.";
+414        
+415        ods text = "^{style [fontweight=bold]2. Recommended Interventions}";
+416        
+10                                                         The SAS System                          18:15 Wednesday, December 9, 2026
+
+417        ods text = "Our team recommends three interventions to improve screening access, patient
+418        participation, and follow-up processes.";
+419        
+420        ods text = "^{style [fontweight=bold]Intervention 1: Strengthen Patient Reminders and Navigation}";
+421        
+422        ods text = "^{style [fontweight=bold]Evidence Supporting Recommendation:} Sprague et al. (2021)
+423        identify barriers that can prevent rural patients from accessing breast cancer
+424        services, including limited resources and travel difficulties.";
+425        
+426        ods text = "^{style [fontweight=bold]Expected Benefit:} The organization should use text
+427        messages, phone calls, and patient portal notifications to remind patients when
+428        mammograms are due. Patient navigators could help individuals schedule appointments,
+429        arrange transportation, and understand follow-up instructions. Patients with
+430        repeated missed appointments should receive additional outreach. These efforts could
+431        improve screening participation and reduce delays in care.";
+432        
+433        ods text = "^{style [fontweight=bold]Intervention 2: Expand Rural Screening Access}";
+434        
+435        ods text = "^{style [fontweight=bold]Evidence Supporting Recommendation:} Sprague et al. (2021)
+436        explain that geographic distance and limited access to healthcare services can
+437        create challenges for rural patients.";
+438        
+439        ods text = "^{style [fontweight=bold]Expected Benefit:} The healthcare system should consider
+440        mobile mammography services and community screening events in rural areas. Evening
+441        or weekend appointments could also help patients who cannot attend during regular
+442        business hours. Leadership should prioritize locations with documented screening
+443        gaps and limited access to imaging facilities. These services could reduce
+444        transportation barriers and encourage more patients to complete recommended
+445        screenings.";
+446        
+447        ods text = "^{style [fontweight=bold]Intervention 3: Improve EHR Tracking and Follow-Up}";
+448        
+449        ods text = "^{style [fontweight=bold]Evidence Supporting Recommendation:} The Harvard EHR case
+450        study demonstrates how reporting errors can contribute to delayed diagnoses. Sprague
+451        et al. (2021) also discuss challenges related to accessing timely breast cancer
+452        services.";
+453        
+454        ods text = "^{style [fontweight=bold]Expected Benefit:} The organization should establish a
+455        consistent process for tracking mammography orders, completed screenings, abnormal
+456        results, and follow-up appointments. Automated alerts should identify unresolved
+457        findings, while assigned staff confirm that patients receive appropriate follow-up.
+458        This approach could reduce missed results, improve communication, and strengthen
+459        patient safety.";
+460        
+461        ods text = "^{style [fontweight=bold]3. Data Infrastructure Recommendations}";
+462        
+463        ods text = "Accurate EHR data is necessary for measuring performance and making informed
+464        decisions. Our team recommends two improvements.";
+465        
+466        ods text = "^{style [fontweight=bold]First, improve information sharing with outside imaging
+467        facilities.} Mammograms completed outside the healthcare system may not be
+468        documented in the EHR, causing patients to appear overdue. Improving health
+469        information exchange with external imaging providers would help ensure that
+470        screening records are updated. This could reduce duplicate testing and provide more
+471        accurate quality reports.";
+472        
+473        ods text = "^{style [fontweight=bold]Second, implement routine EHR data validation.} The
+474        organization should conduct quarterly audits to identify missing results, incorrect
+11                                                         The SAS System                          18:15 Wednesday, December 9, 2026
+
+475        screening dates, duplicate records, and abnormal findings without documented
+476        follow-up. Clinics should also follow consistent documentation procedures. These
+477        improvements would help leadership distinguish actual screening gaps from inaccurate
+478        reporting.";
+479        
+480        ods text = "^{style [fontweight=bold]4. Measuring Success}";
+481        
+482        ods text = "The Quality Improvement Committee should monitor three metrics over the next 12
+483        months.";
+484        
+485        /* Metrics table (Part 4, section 4) */
+486        data metrics_tbl;
+487          length Metric $60 Why $150 Direction $60;
+488          Metric="Breast Cancer Screening Completion Rate";
+489          Why="Shows the percentage of eligible patients who are up to date on screening.";
+490          Direction="Increase"; output;
+491          Metric="Rural Breast Cancer Screening Rate";
+492          Why="Measures screening participation in rural communities and helps monitor disparities.";
+493          Direction="Increase and narrow the rural-urban gap"; output;
+494          Metric="Timely Follow-Up Rate for Abnormal Mammograms";
+495          Why="Evaluates whether patients with abnormal results receive appropriate follow-up within the required timeframe.";
+496          Direction="Increase"; output;
+497        run;
+
+NOTE: The data set WORK.METRICS_TBL has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+498        
+499        title;
+500        proc report data=metrics_tbl nowd;
+501          column Metric Why Direction;
+502          define Metric    / display "Metric"            style(column)=[fontweight=bold cellwidth=2.2in];
+503          define Why       / display "Why It Matters"    style(column)=[cellwidth=3.5in];
+504          define Direction / display "Desired Direction" style(column)=[cellwidth=1.8in];
+505        run;
+
+NOTE: There were 3 observations read from the data set WORK.METRICS_TBL.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+506        
+507        ods text = "Leadership should review these measures quarterly and compare them with baseline
+508        performance. The first quarter should focus on improving data accuracy and
+509        identifying high-priority patients. Reminder programs and follow-up tracking can
+510        then be introduced, followed by targeted rural outreach. Regular reviews will help
+511        determine whether the interventions are improving screening performance and patient
+512        safety.";
+513        
+514        ods text = "^{style [fontweight=bold]Conclusion}";
+515        
+516        ods text = "Improving breast cancer screening requires addressing both barriers to care and the
+517        reliability of EHR information. By strengthening patient reminders, expanding
+518        screening access in rural communities, and improving EHR documentation and follow-up
+12                                                         The SAS System                          18:15 Wednesday, December 9, 2026
+
+519        processes, the organization can work toward higher screening rates and safer patient
+520        care. Continued monitoring will help leadership evaluate progress and identify areas
+521        needing further improvement.";
+522        
+523        /*************************************************************************/
+524        /* PART 5: AI EVALUATION                                                 */
+525        /*************************************************************************/
+526        
+527        ods text = "^{style [fontweight=bold fontsize=14pt]AI Evaluation}";
+528        
+529        ods text = "We chose ChatGPT over other AI platforms because it was easy to use and allowed us
+530        to make changes based on our feedback. It did a good job organizing information,
+531        explaining healthcare topics, and providing recommendations in a clear and
+532        professional way. The responses were easy to understand and appropriate for
+533        healthcare leadership.";
+534        
+535        ods text = "Although ChatGPT was helpful, some of the information lacked specific details and
+536        needed further clarification. Certain recommendations were general and required
+537        verification to make sure they were accurate and realistic. There was also a
+538        possibility of inaccurate or misleading information, especially when discussing
+539        healthcare processes. Overall, ChatGPT was a useful tool, but its responses still
+540        needed to be reviewed before being used to support important healthcare decisions.";
+541        
+542        /*************************************************************************/
+543        /* CLOSE ODS                                                             */
+544        /*************************************************************************/
+545        
+546        ods html5 (id=report) close;
+547        
+548        %LET _CLIENTTASKLABEL=;
+549        %LET _CLIENTPROCESSFLOWNAME=;
+550        %LET _CLIENTPROJECTPATH=;
+551        %LET _CLIENTPROJECTPATHHOST=;
+552        %LET _CLIENTPROJECTNAME=;
+553        %LET _SASPROGRAMFILE=;
+554        %LET _SASPROGRAMFILEHOST=;
+555        
+556        ;*';*";*/;quit;run;
+557        ODS _ALL_ CLOSE;
+558        
+559        
+560        QUIT; RUN;
+561        
